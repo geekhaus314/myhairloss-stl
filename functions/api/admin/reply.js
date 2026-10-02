@@ -1,3 +1,5 @@
+import { verifyAdminToken } from '../../../lib/security.js'
+
 export async function onRequest(context) {
   const { request, env } = context
   const headers = { 'Content-Type': 'application/json' }
@@ -6,24 +8,9 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Method not allowed' }), { status: 405, headers })
   }
 
-  const auth = request.headers.get('Authorization') || ''
-  const token = auth.replace('Bearer ', '').trim()
-  const adminPassword = env.ADMIN_PASSWORD
-
-  if (!token || !adminPassword) {
-    return new Response(JSON.stringify({ message: 'Unauthorized' }), { status: 401, headers })
-  }
-
-  const parts = token.split('-')
-  if (parts.length !== 2) {
-    return new Response(JSON.stringify({ message: 'Invalid token' }), { status: 401, headers })
-  }
-
-  const timestamp = parseInt(parts[0], 36)
-  const hash = parts[1]
-
-  if (hash !== adminPassword.slice(0, 6) || !timestamp || Date.now() - timestamp > 86400000) {
-    return new Response(JSON.stringify({ message: 'Invalid or expired token' }), { status: 401, headers })
+  const auth = await verifyAdminToken(request, env.ADMIN_PASSWORD)
+  if (!auth.ok) {
+    return new Response(JSON.stringify({ message: auth.message }), { status: auth.status, headers })
   }
 
   if (!env.RESEND_API_KEY) {

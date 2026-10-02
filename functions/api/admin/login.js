@@ -1,3 +1,5 @@
+import { createAdminToken } from '../../../lib/security.js'
+
 const rateLimitMap = new Map()
 const MAX_ATTEMPTS = 5
 const WINDOW_MS = 15 * 60 * 1000
@@ -65,9 +67,9 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Invalid password', remaining: rateCheck.remaining - 1 }), { status: 401, headers })
   }
 
-  resetRateLimit(ip)
+resetRateLimit(ip)
 
-  const token = Date.now().toString(36) + '-' + adminPassword.slice(0, 6)
+  const token = await createAdminToken(adminPassword)
 
   return new Response(JSON.stringify({ token }), { status: 200, headers })
 }
