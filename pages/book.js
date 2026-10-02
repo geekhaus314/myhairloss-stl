@@ -239,7 +239,7 @@ export default function Book() {
                           value={formData.phone}
                           onChange={handleChange}
                           className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light"
-                          placeholder="(314) 583-4843"
+                          placeholder="(314) 776-8990"
                         />
                       </div>
                       <div className="space-y-3">
@@ -306,7 +306,7 @@ export default function Book() {
 
                     {status === 'error' && (
                       <p className="text-red-500 text-xs text-center font-bold uppercase tracking-widest">
-                        Failed to submit. Please call (314) 583-4843.
+                        Failed to submit. Please call (314) 776-8990.
                       </p>
                     )}
                   </form>
@@ -322,11 +322,11 @@ export default function Book() {
                 className="mt-16 bg-[#0a0a0a] text-white p-12 text-center"
               >
                 <h3 className="text-[#c5a059] text-sm uppercase tracking-[0.4em] mb-4 font-bold">Studio Location</h3>
-                <p className="text-2xl font-serif mb-2">Greater St. Louis Area</p>
-                <p className="text-xl text-white/60 mb-6">Private studio — serving the metro area</p>
+                <p className="text-2xl font-serif mb-2">Salon Lofts Heritage Place</p>
+                <p className="text-xl text-white/60 mb-6">12511 Olive Blvd, Creve Coeur, MO 63141</p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                  <a href="tel:3145834843" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
-                    <Phone className="w-4 h-4" /> (314) 583-4843
+                  <a href="tel:3147768990" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
+                    <Phone className="w-4 h-4" /> (314) 776-8990
                   </a>
                   <a href="mailto:booking@myhairloss.com" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
                     <Mail className="w-4 h-4" /> booking@myhairloss.com

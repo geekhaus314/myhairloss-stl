@@ -101,9 +101,10 @@ export default function Layout({ children, dark = false }) {
           <div>
             <h4 className="text-[#c5a059] text-xs uppercase tracking-[0.4em] mb-10 font-bold">Private Studio</h4>
              <p className="text-white/60 text-xl font-light leading-loose">
-               Greater St. Louis Area (private studio)<br />
+               Salon Lofts Heritage Place<br />
+               12511 Olive Blvd, Creve Coeur, MO 63141<br />
               <a href="mailto:info@myhairloss.com" className="text-[#c5a059] hover:text-white transition-colors">info@myhairloss.com</a><br />
-              <a href="tel:3145834843" className="text-white mt-6 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(314) 583-IVIE</a>
+              <a href="tel:3147768990" className="text-white mt-6 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(314) 776-8990</a>
             </p>
           </div>
         </div>

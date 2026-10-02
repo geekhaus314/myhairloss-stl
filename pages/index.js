@@ -22,7 +22,7 @@ export default function Home({ featuredPosts }) {
     { question: 'Can you cut and style a system I already own?', answer: 'Yes. We cut and style ANY hair system, regardless of where it was purchased. Ventilation repairs, color blending, and density restoration start at $50/hour.' },
     { question: 'Is laser therapy covered by insurance?', answer: 'LLLT is not typically covered by insurance, but it is a one-time, non-invasive investment with no ongoing subscription. Most clients see measurable improvement within 4–6 months of protocol sessions.' },
     { question: 'Do you work with transplant patients?', answer: 'Extensively. We coordinate with top St. Louis surgeons and provide essential pre- and post-transplant care — including laser therapy, system fitting for the donor recovery period, and styling.' },
-    { question: 'How do I get started?', answer: 'Book a private consultation online or call (314) 583-IVIE. We will assess your goals, walk you through every option, and build a plan tailored to you.' },
+    { question: 'How do I get started?', answer: 'Book a private consultation online or call (314) 776-8990. We will assess your goals, walk you through every option, and build a plan tailored to you.' },
   ]
 
   const services = [
@@ -483,9 +483,9 @@ export default function Home({ featuredPosts }) {
           <div>
             <h4 className="text-[#c5a059] text-xs uppercase tracking-[0.4em] mb-10 font-bold">Contact</h4>
             <p className="text-white/60 text-xl font-normal leading-loose">
-              Greater St. Louis Area<br/>
-              Private studio — serving the metro area<br/>
-              <a href="tel:3145834843" className="text-white mt-10 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(314) 583-IVIE</a>
+              Salon Lofts Heritage Place<br/>
+              12511 Olive Blvd, Creve Coeur, MO 63141<br/>
+              <a href="tel:3147768990" className="text-white mt-10 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(314) 776-8990</a>
             </p>
           </div>
         </div>
@@ -497,7 +497,7 @@ export default function Home({ featuredPosts }) {
       {/* Sticky mobile CTA */}
       <div className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-[#0a0a0a]/95 backdrop-blur border-t border-white/10">
         <div className="flex items-stretch">
-          <a href="tel:3145834843" className="flex items-center justify-center gap-2 flex-1 py-4 text-[#c5a059] text-[11px] font-bold uppercase tracking-[0.2em]">
+          <a href="tel:3147768990" className="flex items-center justify-center gap-2 flex-1 py-4 text-[#c5a059] text-[11px] font-bold uppercase tracking-[0.2em]">
             <Phone className="w-4 h-4" /> Call
           </a>
           <div className="w-px bg-white/10"></div>

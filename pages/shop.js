@@ -972,7 +972,7 @@ export default function Shop() {
                   </a>
                 </Link>
                 <a
-                  href="tel:3145834843"
+                  href="tel:3147768990"
                   className="btn-outline inline-flex items-center justify-center gap-2 font-sans px-8 py-3 rounded-lg transition-all duration-300 hover:bg-[#c5a059] hover:text-[#0a0a0a] hover:border-[#c5a059]"
                   style={{ borderColor: 'rgba(197, 160, 89, 0.4)', color: '#c5a059' }}
                 >

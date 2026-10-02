@@ -49,7 +49,7 @@ export async function onRequest(context) {
     from: 'Brian Ivie Hair & Extensions <noreply@myhairloss.com>',
     to: [email],
     subject: `Booking Confirmation — ${cleanService} on ${cleanDate}`,
-    text: `Hi ${cleanName},\n\nThank you for booking with Brian Ivie Hair & Extensions.\n\nService: ${cleanService}\nType: ${locationLabel}\nDate: ${cleanDate}\nTime: ${cleanTime}\n\nWe'll confirm within 24 hours. Call (314) 583-4843 with questions.`,
+    text: `Hi ${cleanName},\n\nThank you for booking with Brian Ivie Hair & Extensions.\n\nService: ${cleanService}\nType: ${locationLabel}\nDate: ${cleanDate}\nTime: ${cleanTime}\n\nWe'll confirm within 24 hours. Call (314) 776-8990 with questions.`,
   })
 
   try {
