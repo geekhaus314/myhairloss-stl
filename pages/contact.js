@@ -98,7 +98,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Direct Line</p>
-                    <a href="tel:3147768990" className="text-3xl font-serif hover:text-[#c5a059] transition-colors">(314) 776-8990</a>
+                    <a href="tel:8782334247" className="text-3xl font-serif hover:text-[#c5a059] transition-colors">(878) ADD-HAIR</a>
                   </div>
                 </div>
 
@@ -121,8 +121,8 @@ export default function Contact() {
                   <div>
                     <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Private Studio</p>
                     <p className="text-2xl font-serif leading-relaxed">
-                      Salon Lofts Heritage Place<br/>
-                      12511 Olive Blvd, Creve Coeur, MO 63141
+                      11726 St Charles Rock Rd, Suite F<br/>
+                      Bridgeton, MO 63044
                     </p>
                   </div>
                 </div>
@@ -163,7 +163,7 @@ export default function Contact() {
 
                     <div className="space-y-3">
                       <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Phone</label>
-                      <input type="tel" name="phone" className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(314) 776-8990" />
+                      <input type="tel" name="phone" className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(878) 233-4247" />
                     </div>
 
                     <div className="space-y-3">
@@ -207,7 +207,7 @@ export default function Contact() {
                     </button>
 
                     {consultStatus === 'error' && (
-                      <p className="text-red-400 text-xs text-center font-bold uppercase tracking-widest">Error submitting request. Please call (314) 776-8990.</p>
+                      <p className="text-red-400 text-xs text-center font-bold uppercase tracking-widest">Error submitting request. Please call (878) ADD-HAIR.</p>
                     )}
                   </form>
                 )}
@@ -245,7 +245,7 @@ export default function Contact() {
                       </div>
                       <div className="space-y-4">
                         <label className="text-[10px] uppercase tracking-widest font-bold text-gray-400">Phone Number</label>
-                        <input type="tel" name="phone" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(314) 776-8990" />
+                        <input type="tel" name="phone" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(878) 233-4247" />
                       </div>
                     </div>
                     <div className="space-y-4">
@@ -266,7 +266,7 @@ export default function Contact() {
                     </button>
                     
                     {status === 'error' && (
-                      <p className="text-red-500 text-xs text-center font-bold uppercase tracking-widest">Error sending inquiry. Please call (314) 776-8990.</p>
+                      <p className="text-red-500 text-xs text-center font-bold uppercase tracking-widest">Error sending inquiry. Please call (878) ADD-HAIR.</p>
                     )}
                   </form>
                 )}

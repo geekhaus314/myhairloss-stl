@@ -12,7 +12,7 @@ const consultationTypes = [
     title: 'In-Person Consultation',
     icon: <MapPin className="w-6 h-6" />,
     duration: '30-45 Minutes',
-    location: 'Greater St. Louis Area (private studio)',
+    location: 'Bridgeton, MO (private studio)',
     desc: 'Meet Brian at his private studio for a hands-on assessment. Includes scalp evaluation, color matching, and personalized treatment planning.',
     bestFor: 'New clients, hair system fitting, extensions, laser therapy',
   },
@@ -239,7 +239,7 @@ export default function Book() {
                           value={formData.phone}
                           onChange={handleChange}
                           className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light"
-                          placeholder="(314) 776-8990"
+                          placeholder="(878) 233-4247"
                         />
                       </div>
                       <div className="space-y-3">
@@ -306,7 +306,7 @@ export default function Book() {
 
                     {status === 'error' && (
                       <p className="text-red-500 text-xs text-center font-bold uppercase tracking-widest">
-                        Failed to submit. Please call (314) 776-8990.
+                        Failed to submit. Please call (878) ADD-HAIR.
                       </p>
                     )}
                   </form>
@@ -322,11 +322,11 @@ export default function Book() {
                 className="mt-16 bg-[#0a0a0a] text-white p-12 text-center"
               >
                 <h3 className="text-[#c5a059] text-sm uppercase tracking-[0.4em] mb-4 font-bold">Studio Location</h3>
-                <p className="text-2xl font-serif mb-2">Salon Lofts Heritage Place</p>
-                <p className="text-xl text-white/60 mb-6">12511 Olive Blvd, Creve Coeur, MO 63141</p>
+                <p className="text-2xl font-serif mb-2">11726 St Charles Rock Rd, Suite F</p>
+                <p className="text-xl text-white/60 mb-6">Bridgeton, MO 63044</p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                  <a href="tel:3147768990" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
-                    <Phone className="w-4 h-4" /> (314) 776-8990
+                  <a href="tel:8782334247" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
+                    <Phone className="w-4 h-4" /> (878) ADD-HAIR
                   </a>
                   <a href="mailto:booking@myhairloss.com" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
                     <Mail className="w-4 h-4" /> booking@myhairloss.com

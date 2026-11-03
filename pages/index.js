@@ -17,12 +17,12 @@ export default function Home({ featuredPosts }) {
   const [faqOpen, setFaqOpen] = useState(0);
 
   const faqs = [
-    { question: 'How discreet is the consultation process?', answer: 'Completely. Brian operates from a private studio in the Greater St. Louis Area. Your information and visit remain strictly confidential — no walk-in traffic, no shared waiting rooms, and never any unsolicited contact.' },
+    { question: 'How discreet is the consultation process?', answer: 'Completely. Brian operates from a private studio in Bridgeton, MO. Your information and visit remain strictly confidential — no walk-in traffic, no shared waiting rooms, and never any unsolicited contact.' },
     { question: 'How much does a custom hair system cost?', answer: 'Custom systems range from $1,500 to $3,500 depending on hair quality, base construction, and density. Stock systems start at $279. Every client receives a detailed quote before any work begins — no surprises, ever.' },
     { question: 'Can you cut and style a system I already own?', answer: 'Yes. We cut and style ANY hair system, regardless of where it was purchased. Ventilation repairs, color blending, and density restoration start at $50/hour.' },
     { question: 'Is laser therapy covered by insurance?', answer: 'LLLT is not typically covered by insurance, but it is a one-time, non-invasive investment with no ongoing subscription. Most clients see measurable improvement within 4–6 months of protocol sessions.' },
     { question: 'Do you work with transplant patients?', answer: 'Extensively. We coordinate with top St. Louis surgeons and provide essential pre- and post-transplant care — including laser therapy, system fitting for the donor recovery period, and styling.' },
-    { question: 'How do I get started?', answer: 'Book a private consultation online or call (314) 776-8990. We will assess your goals, walk you through every option, and build a plan tailored to you.' },
+    { question: 'How do I get started?', answer: 'Book a private consultation online or call (878) ADD-HAIR. We will assess your goals, walk you through every option, and build a plan tailored to you.' },
   ]
 
   const services = [
@@ -82,9 +82,9 @@ export default function Home({ featuredPosts }) {
 
         {/* Geo Meta for Local SEO */}
         <meta name="geo.region" content="US-MO" />
-        <meta name="geo.placename" content="Greater St. Louis Area" />
-        <meta name="geo.position" content="38.7209;-90.3868" />
-        <meta name="ICBM" content="38.7209, -90.3868" />
+        <meta name="geo.placename" content="Bridgeton, MO" />
+        <meta name="geo.position" content="38.7442703;-90.4165036" />
+        <meta name="ICBM" content="38.7442703, -90.4165036" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
@@ -216,7 +216,7 @@ export default function Home({ featuredPosts }) {
                 <h2 className="text-[#c5a059] text-sm uppercase tracking-[0.4em] mb-6 font-bold">Total Discretion</h2>
                 <h2 className="text-5xl md:text-7xl mb-8 leading-[1.1] font-bold tracking-tighter">Private & <br/><span className="italic font-serif font-light text-[#c5a059]">Confidential.</span></h2>
                 <p className="text-xl text-gray-500 mb-10 leading-relaxed font-normal">
-                  Brian operates out of his own private salon in the Greater St. Louis Area. We understand that discretion is paramount—our studio is a sanctuary for those who value privacy while receiving elite-level care.
+                  Brian operates out of his own private salon at 11726 St Charles Rock Rd, Suite F in Bridgeton. We understand that discretion is paramount—our studio is a sanctuary for those who value privacy while receiving elite-level care.
                 </p>
                 <div className="bg-[#fdfdfb] p-10 border border-gray-100 card-shadow">
                   <div className="flex items-start gap-6">
@@ -225,7 +225,7 @@ export default function Home({ featuredPosts }) {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-[#0a0a0a] mb-2 uppercase tracking-widest">Private Studio</p>
-                      <p className="text-xl font-serif text-gray-800">Private studio in the Greater St. Louis Area<br/>Serving the St. Louis metro</p>
+                      <p className="text-xl font-serif text-gray-800">11726 St Charles Rock Rd, Suite F<br/>Bridgeton, MO 63044</p>
                     </div>
                   </div>
                 </div>
@@ -483,9 +483,9 @@ export default function Home({ featuredPosts }) {
           <div>
             <h4 className="text-[#c5a059] text-xs uppercase tracking-[0.4em] mb-10 font-bold">Contact</h4>
             <p className="text-white/60 text-xl font-normal leading-loose">
-              Salon Lofts Heritage Place<br/>
-              12511 Olive Blvd, Creve Coeur, MO 63141<br/>
-              <a href="tel:3147768990" className="text-white mt-10 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(314) 776-8990</a>
+              11726 St Charles Rock Rd, Suite F<br/>
+              Bridgeton, MO 63044<br/>
+              <a href="tel:8782334247" className="text-white mt-10 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(878) ADD-HAIR</a>
             </p>
           </div>
         </div>
@@ -497,7 +497,7 @@ export default function Home({ featuredPosts }) {
       {/* Sticky mobile CTA */}
       <div className="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-[#0a0a0a]/95 backdrop-blur border-t border-white/10">
         <div className="flex items-stretch">
-          <a href="tel:3147768990" className="flex items-center justify-center gap-2 flex-1 py-4 text-[#c5a059] text-[11px] font-bold uppercase tracking-[0.2em]">
+          <a href="tel:8782334247" className="flex items-center justify-center gap-2 flex-1 py-4 text-[#c5a059] text-[11px] font-bold uppercase tracking-[0.2em]">
             <Phone className="w-4 h-4" /> Call
           </a>
           <div className="w-px bg-white/10"></div>

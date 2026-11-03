@@ -35,7 +35,7 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Invalid input detected' }), { status: 400, headers })
   }
 
-  const locationLabel = cleanType === 'virtual' ? 'Virtual (Zoom/Phone)' : 'In-Person — Greater St. Louis Area (private studio)'
+  const locationLabel = cleanType === 'virtual' ? 'Virtual (Zoom/Phone)' : 'In-Person — 11726 St Charles Rock Rd, Suite F, Bridgeton, MO 63044'
 
   const adminBody = JSON.stringify({
     from: 'MYHAIRLOSS.COM <noreply@myhairloss.com>',
@@ -49,7 +49,7 @@ export async function onRequest(context) {
     from: 'Brian Ivie Hair & Extensions <noreply@myhairloss.com>',
     to: [email],
     subject: `Booking Confirmation — ${cleanService} on ${cleanDate}`,
-    text: `Hi ${cleanName},\n\nThank you for booking with Brian Ivie Hair & Extensions.\n\nService: ${cleanService}\nType: ${locationLabel}\nDate: ${cleanDate}\nTime: ${cleanTime}\n\nWe'll confirm within 24 hours. Call (314) 776-8990 with questions.`,
+    text: `Hi ${cleanName},\n\nThank you for booking with Brian Ivie Hair & Extensions.\n\nService: ${cleanService}\nType: ${locationLabel}\nDate: ${cleanDate}\nTime: ${cleanTime}\n\nWe'll confirm within 24 hours. Call (878) 233-4247 with questions.`,
   })
 
   try {
