@@ -121,8 +121,8 @@ export default function Contact() {
                   <div>
                     <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Private Studio</p>
                     <p className="text-2xl font-serif leading-relaxed">
-                      11726 St Charles Rock Rd, Suite F<br/>
-                      Bridgeton, MO 63044
+                      1194 St Louis Galleria St, Suite 39<br/>
+                      St. Louis, MO 63117
                     </p>
                   </div>
                 </div>

@@ -12,8 +12,8 @@ const consultationTypes = [
     title: 'In-Person Consultation',
     icon: <MapPin className="w-6 h-6" />,
     duration: '30-45 Minutes',
-    location: 'Bridgeton, MO (private studio)',
-    desc: 'Meet Brian at his private studio for a hands-on assessment. Includes scalp evaluation, color matching, and personalized treatment planning.',
+    location: 'St. Louis Galleria (private suite)',
+    desc: 'Meet Brian at his private suite for a hands-on assessment. Includes scalp evaluation, color matching, and personalized treatment planning.',
     bestFor: 'New clients, hair system fitting, extensions, laser therapy',
   },
   {
@@ -322,8 +322,8 @@ export default function Book() {
                 className="mt-16 bg-[#0a0a0a] text-white p-12 text-center"
               >
                 <h3 className="text-[#c5a059] text-sm uppercase tracking-[0.4em] mb-4 font-bold">Studio Location</h3>
-                <p className="text-2xl font-serif mb-2">11726 St Charles Rock Rd, Suite F</p>
-                <p className="text-xl text-white/60 mb-6">Bridgeton, MO 63044</p>
+                <p className="text-2xl font-serif mb-2">1194 St Louis Galleria St, Suite 39</p>
+                <p className="text-xl text-white/60 mb-6">St. Louis, MO 63117</p>
                 <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
                   <a href="tel:8782334247" className="flex items-center gap-2 text-white/80 hover:text-[#c5a059] transition-colors">
                     <Phone className="w-4 h-4" /> (878) ADD-HAIR
