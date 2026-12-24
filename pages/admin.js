@@ -14,11 +14,15 @@ export default function Admin() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState('')
 
+  // Use localStorage so Brian stays logged in across browser closes
   useEffect(() => {
-    const saved = sessionStorage.getItem('admin_token')
+    const saved = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token')
     if (saved) {
       setToken(saved)
       setLoggedIn(true)
+      // Migrate old sessionStorage tokens
+      localStorage.setItem('admin_token', saved)
+      sessionStorage.removeItem('admin_token')
     }
   }, [])
 
@@ -34,14 +38,15 @@ export default function Admin() {
       })
       const json = await res.json()
       if (res.ok && json.token) {
-        sessionStorage.setItem('admin_token', json.token)
+        localStorage.setItem('admin_token', json.token)
         setToken(json.token)
         setLoggedIn(true)
+        setPassword('')
       } else {
-        setError(json.message || 'Invalid password')
+        setError(json.message || 'Wrong password — try again, or text Jake if you forgot it.')
       }
     } catch {
-      setError('Login failed')
+      setError('Could not connect. Check your internet and try again.')
     }
     setLoading(false)
   }
@@ -55,21 +60,23 @@ export default function Admin() {
       const json = await res.json()
       if (res.ok) {
         setData(json)
+        setError('')
       } else {
-        setError('Session expired')
+        setError('Session expired — please sign in again.')
         handleLogout()
       }
     } catch {
-      setError('Failed to load data')
+      setError('Failed to load messages. Check your internet.')
     }
     setLoading(false)
   }
 
   useEffect(() => {
-    if (loggedIn) fetchData()
-  }, [loggedIn])
+    if (loggedIn && token) fetchData()
+  }, [loggedIn, token])
 
   const handleLogout = () => {
+    localStorage.removeItem('admin_token')
     sessionStorage.removeItem('admin_token')
     setToken('')
     setLoggedIn(false)
@@ -95,14 +102,14 @@ export default function Admin() {
       })
       const json = await res.json()
       if (res.ok) {
-        setSent('Replied sent')
+        setSent('Reply sent!')
         setReplyText('')
         setTimeout(() => { setReplying(null); setSent('') }, 1500)
       } else {
-        setSent(json.message || 'Failed')
+        setSent(json.message || 'Failed to send')
       }
     } catch {
-      setSent('Network error')
+      setSent('Network error — try again')
     }
     setSending(false)
   }
@@ -116,29 +123,42 @@ export default function Admin() {
     return (
       <Layout dark={true}>
         <Head><title>Admin Login | Brian Ivie Hair</title></Head>
-        <main className="min-h-screen flex items-center justify-center" style={{ backgroundColor: '#0a0a0a' }}>
-          <div className="w-full max-w-sm p-8 rounded-xl border" style={{ backgroundColor: 'rgba(253,253,251,0.02)', borderColor: 'rgba(197,160,89,0.15)' }}>
-            <h1 className="text-2xl font-serif mb-6 text-center" style={{ color: '#fdfdfb' }}>Admin</h1>
+        <main className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#0a0a0a' }}>
+          <div className="w-full max-w-md p-10 rounded-xl border" style={{ backgroundColor: 'rgba(253,253,251,0.03)', borderColor: 'rgba(197,160,89,0.2)' }}>
+            <h1 className="text-3xl font-serif mb-2 text-center" style={{ color: '#fdfdfb' }}>Your Inbox</h1>
+            <p className="text-center text-sm mb-8" style={{ color: 'rgba(253,253,251,0.45)' }}>
+              Sign in to see booking requests and messages from the website.
+            </p>
             <form onSubmit={handleLogin}>
+              <label className="block text-xs uppercase tracking-widest font-bold mb-2" style={{ color: 'rgba(253,253,251,0.5)' }}>
+                Password
+              </label>
               <input
                 type="password"
-                placeholder="Password"
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg text-sm font-sans border mb-4 focus:outline-none"
-                style={{ backgroundColor: 'rgba(253,253,251,0.04)', borderColor: 'rgba(197,160,89,0.15)', color: '#fdfdfb' }}
+                className="w-full px-5 py-4 rounded-lg text-base font-sans border mb-4 focus:outline-none"
+                style={{ backgroundColor: 'rgba(253,253,251,0.06)', borderColor: 'rgba(197,160,89,0.25)', color: '#fdfdfb', fontSize: '18px' }}
                 autoFocus
+                autoComplete="current-password"
               />
-              {error && <p className="text-xs font-sans mb-3" style={{ color: 'rgba(200,80,80,0.9)' }}>{error}</p>}
+              {error && (
+                <p className="text-sm font-sans mb-4 leading-relaxed" style={{ color: 'rgba(220,100,100,0.95)' }}>{error}</p>
+              )}
               <button
                 type="submit"
-                disabled={loading}
-                className="w-full btn-primary text-sm font-sans px-5 py-2.5 rounded-lg disabled:opacity-50"
+                disabled={loading || !password}
+                className="w-full text-base font-sans font-bold px-5 py-4 rounded-lg disabled:opacity-50"
                 style={{ backgroundColor: '#c5a059', color: '#0a0a0a' }}
               >
                 {loading ? 'Signing in...' : 'Sign In'}
               </button>
             </form>
+            <p className="mt-8 text-center text-xs leading-relaxed" style={{ color: 'rgba(253,253,251,0.35)' }}>
+              Bookmark this page: <strong style={{ color: '#c5a059' }}>myhairloss.com/admin</strong><br />
+              Forgot the password? Text or call Jake — he can reset it for you in under a minute.
+            </p>
           </div>
         </main>
       </Layout>
@@ -147,66 +167,89 @@ export default function Admin() {
 
   return (
     <Layout dark={true}>
-      <Head><title>Dashboard | Brian Ivie Hair</title></Head>
+      <Head><title>Inbox | Brian Ivie Hair</title></Head>
       <main className="min-h-screen" style={{ backgroundColor: '#0a0a0a' }}>
-        <div className="max-w-6xl mx-auto px-6 pt-32 pb-20">
-          <div className="flex items-center justify-between mb-10">
-            <h1 className="text-2xl font-serif" style={{ color: '#fdfdfb' }}>Inbox</h1>
+        <div className="max-w-6xl mx-auto px-6 pt-24 pb-20">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
+            <div>
+              <h1 className="text-3xl font-serif" style={{ color: '#fdfdfb' }}>Inbox</h1>
+              <p className="text-sm mt-1" style={{ color: 'rgba(253,253,251,0.4)' }}>Messages from the website</p>
+            </div>
             <div className="flex gap-3">
-              <button onClick={fetchData} className="text-sm font-sans px-4 py-2 rounded-lg border transition-colors" style={{ borderColor: 'rgba(197,160,89,0.3)', color: 'rgba(253,253,251,0.6)' }}>Refresh</button>
-              <button onClick={handleLogout} className="text-sm font-sans px-4 py-2 rounded-lg border transition-colors" style={{ borderColor: 'rgba(197,160,89,0.3)', color: 'rgba(253,253,251,0.6)' }}>Sign Out</button>
+              <button
+                onClick={fetchData}
+                className="text-sm font-sans px-5 py-3 rounded-lg border"
+                style={{ borderColor: 'rgba(197,160,89,0.35)', color: 'rgba(253,253,251,0.7)' }}
+              >
+                Refresh
+              </button>
+              <button
+                onClick={handleLogout}
+                className="text-sm font-sans px-5 py-3 rounded-lg border"
+                style={{ borderColor: 'rgba(197,160,89,0.35)', color: 'rgba(253,253,251,0.7)' }}
+              >
+                Sign Out
+              </button>
             </div>
           </div>
 
           {loading && !data && (
-            <p className="text-center font-sans" style={{ color: 'rgba(253,253,251,0.4)' }}>Loading...</p>
+            <p className="text-center font-sans text-lg py-16" style={{ color: 'rgba(253,253,251,0.4)' }}>Loading your messages...</p>
           )}
 
           {error && (
-            <p className="text-sm font-sans mb-4" style={{ color: 'rgba(200,80,80,0.9)' }}>{error}</p>
+            <p className="text-sm font-sans mb-6 p-4 rounded-lg" style={{ color: 'rgba(220,100,100,0.95)', backgroundColor: 'rgba(200,80,80,0.1)' }}>{error}</p>
           )}
 
           {data && (
             <>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-                <div className="rounded-xl p-5 border" style={{ backgroundColor: 'rgba(197,160,89,0.05)', borderColor: 'rgba(197,160,89,0.1)' }}>
-                  <p className="text-3xl font-serif" style={{ color: '#c5a059' }}>{data.inquiries || 0}</p>
-                  <p className="text-xs font-sans mt-1 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.4)' }}>Inquiries</p>
+                <div className="rounded-xl p-6 border" style={{ backgroundColor: 'rgba(197,160,89,0.06)', borderColor: 'rgba(197,160,89,0.12)' }}>
+                  <p className="text-4xl font-serif" style={{ color: '#c5a059' }}>{data.inquiries || 0}</p>
+                  <p className="text-xs font-sans mt-2 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.45)' }}>Inquiries</p>
                 </div>
-                <div className="rounded-xl p-5 border" style={{ backgroundColor: 'rgba(197,160,89,0.05)', borderColor: 'rgba(197,160,89,0.1)' }}>
-                  <p className="text-3xl font-serif" style={{ color: '#c5a059' }}>{data.bookings || 0}</p>
-                  <p className="text-xs font-sans mt-1 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.4)' }}>Bookings</p>
+                <div className="rounded-xl p-6 border" style={{ backgroundColor: 'rgba(197,160,89,0.06)', borderColor: 'rgba(197,160,89,0.12)' }}>
+                  <p className="text-4xl font-serif" style={{ color: '#c5a059' }}>{data.bookings || 0}</p>
+                  <p className="text-xs font-sans mt-2 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.45)' }}>Bookings</p>
                 </div>
-                <div className="rounded-xl p-5 border" style={{ backgroundColor: 'rgba(197,160,89,0.05)', borderColor: 'rgba(197,160,89,0.1)' }}>
-                  <p className="text-3xl font-serif" style={{ color: '#c5a059' }}>{data.contacts || 0}</p>
-                  <p className="text-xs font-sans mt-1 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.4)' }}>Contact</p>
+                <div className="rounded-xl p-6 border" style={{ backgroundColor: 'rgba(197,160,89,0.06)', borderColor: 'rgba(197,160,89,0.12)' }}>
+                  <p className="text-4xl font-serif" style={{ color: '#c5a059' }}>{data.contacts || 0}</p>
+                  <p className="text-xs font-sans mt-2 uppercase tracking-wider" style={{ color: 'rgba(253,253,251,0.45)' }}>Contact</p>
                 </div>
               </div>
 
-              {data.messages && data.messages.length > 0 && (
-                <div className="space-y-3">
+              {data.messages && data.messages.length > 0 ? (
+                <div className="space-y-4">
                   {data.messages.map((msg, i) => (
-                    <div key={i} className="rounded-xl p-5 border" style={{ backgroundColor: 'rgba(253,253,251,0.02)', borderColor: 'rgba(197,160,89,0.08)' }}>
-                      <div className="flex items-start justify-between gap-4 mb-2">
+                    <div key={i} className="rounded-xl p-6 border" style={{ backgroundColor: 'rgba(253,253,251,0.02)', borderColor: 'rgba(197,160,89,0.1)' }}>
+                      <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-3">
                         <div className="min-w-0 flex-1">
-                          <span className="text-sm font-medium font-sans" style={{ color: '#fdfdfb' }}>{msg.name}</span>
-                          <span className="text-xs font-sans ml-3" style={{ color: 'rgba(253,253,251,0.35)' }}>{msg.email}</span>
-                          {msg.phone && <span className="text-xs font-sans ml-3" style={{ color: 'rgba(253,253,251,0.35)' }}>{msg.phone}</span>}
+                          <span className="text-base font-medium font-sans" style={{ color: '#fdfdfb' }}>{msg.name}</span>
+                          <div className="text-sm font-sans mt-1" style={{ color: 'rgba(253,253,251,0.4)' }}>
+                            {msg.email}
+                            {msg.phone && <span className="ml-3">{msg.phone}</span>}
+                          </div>
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
                           {msg.email && (
-                            <button onClick={() => openReply(msg)} className="text-xs font-sans px-3 py-1.5 rounded transition-colors" style={{ backgroundColor: '#c5a059', color: '#0a0a0a' }}>Reply</button>
+                            <button
+                              onClick={() => openReply(msg)}
+                              className="text-sm font-sans font-bold px-4 py-2 rounded-lg"
+                              style={{ backgroundColor: '#c5a059', color: '#0a0a0a' }}
+                            >
+                              Reply
+                            </button>
                           )}
-                          <span className="text-[10px] font-sans whitespace-nowrap" style={{ color: 'rgba(253,253,251,0.3)' }}>
+                          <span className="text-xs font-sans whitespace-nowrap" style={{ color: 'rgba(253,253,251,0.3)' }}>
                             {formatDate(msg.createdAt)}
                           </span>
                         </div>
                       </div>
                       {msg.service && (
-                        <p className="text-xs font-sans mb-1" style={{ color: '#c5a059' }}>{msg.service}</p>
+                        <p className="text-sm font-sans mb-2" style={{ color: '#c5a059' }}>{msg.service}</p>
                       )}
-                      <p className="text-sm font-sans leading-relaxed whitespace-pre-wrap" style={{ color: 'rgba(253,253,251,0.5)' }}>{msg.message}</p>
-                      <span className={`inline-block mt-2 text-[10px] uppercase tracking-wider font-sans px-2 py-0.5 rounded ${
+                      <p className="text-sm font-sans leading-relaxed whitespace-pre-wrap" style={{ color: 'rgba(253,253,251,0.55)' }}>{msg.message}</p>
+                      <span className={`inline-block mt-3 text-[10px] uppercase tracking-wider font-sans px-2 py-1 rounded ${
                         msg.type === 'inquiry' ? 'text-amber-300 bg-amber-900/20' :
                         msg.type === 'booking' ? 'text-emerald-300 bg-emerald-900/20' :
                         'text-blue-300 bg-blue-900/20'
@@ -216,45 +259,43 @@ export default function Admin() {
                     </div>
                   ))}
                 </div>
-              )}
-
-              {(!data.messages || data.messages.length === 0) && (
-                <p className="text-center font-sans py-10" style={{ color: 'rgba(253,253,251,0.25)' }}>No messages yet</p>
+              ) : (
+                <p className="text-center font-sans text-lg py-16" style={{ color: 'rgba(253,253,251,0.3)' }}>No messages yet</p>
               )}
             </>
           )}
         </div>
 
         {replying && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: 'rgba(0,0,0,0.7)' }}>
-            <div className="w-full max-w-lg rounded-xl border p-6" style={{ backgroundColor: '#111', borderColor: 'rgba(197,160,89,0.15)' }}>
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ backgroundColor: 'rgba(0,0,0,0.75)' }}>
+            <div className="w-full max-w-lg rounded-xl border p-6" style={{ backgroundColor: '#111', borderColor: 'rgba(197,160,89,0.2)' }}>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-serif" style={{ color: '#fdfdfb' }}>Reply to {replying.name}</h2>
-                <button onClick={() => setReplying(null)} className="text-sm font-sans" style={{ color: 'rgba(253,253,251,0.4)' }}>Close</button>
+                <h2 className="text-xl font-serif" style={{ color: '#fdfdfb' }}>Reply to {replying.name}</h2>
+                <button onClick={() => setReplying(null)} className="text-sm font-sans px-3 py-1" style={{ color: 'rgba(253,253,251,0.5)' }}>Close</button>
               </div>
-              <p className="text-xs font-sans mb-1" style={{ color: 'rgba(253,253,251,0.3)' }}>To: {replying.email}</p>
-              {replying.service && <p className="text-xs font-sans mb-3" style={{ color: '#c5a059' }}>Re: {replying.service}</p>}
-              <div className="rounded-lg p-3 mb-4 text-sm font-sans max-h-32 overflow-y-auto" style={{ backgroundColor: 'rgba(253,253,251,0.03)', color: 'rgba(253,253,251,0.4)' }}>
+              <p className="text-sm font-sans mb-1" style={{ color: 'rgba(253,253,251,0.4)' }}>To: {replying.email}</p>
+              {replying.service && <p className="text-sm font-sans mb-3" style={{ color: '#c5a059' }}>Re: {replying.service}</p>}
+              <div className="rounded-lg p-3 mb-4 text-sm font-sans max-h-32 overflow-y-auto" style={{ backgroundColor: 'rgba(253,253,251,0.04)', color: 'rgba(253,253,251,0.45)' }}>
                 {replying.message}
               </div>
               <textarea
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
-                placeholder="Type your reply..."
+                placeholder="Type your reply here..."
                 rows="6"
-                className="w-full px-4 py-3 rounded-lg text-sm font-sans border mb-3 focus:outline-none resize-none"
-                style={{ backgroundColor: 'rgba(253,253,251,0.04)', borderColor: 'rgba(197,160,89,0.15)', color: '#fdfdfb' }}
+                className="w-full px-4 py-3 rounded-lg text-base font-sans border mb-3 focus:outline-none resize-none"
+                style={{ backgroundColor: 'rgba(253,253,251,0.05)', borderColor: 'rgba(197,160,89,0.2)', color: '#fdfdfb' }}
                 autoFocus
               />
               {sent && (
-                <p className="text-xs font-sans mb-3" style={{ color: sent === 'Replied sent' ? '#4ade80' : 'rgba(200,80,80,0.9)' }}>{sent}</p>
+                <p className="text-sm font-sans mb-3" style={{ color: sent === 'Reply sent!' ? '#4ade80' : 'rgba(220,100,100,0.95)' }}>{sent}</p>
               )}
               <div className="flex gap-3 justify-end">
                 <button onClick={() => setReplying(null)} className="text-sm font-sans px-4 py-2 rounded-lg border" style={{ borderColor: 'rgba(197,160,89,0.3)', color: 'rgba(253,253,251,0.6)' }}>Cancel</button>
                 <button
                   onClick={sendReply}
                   disabled={sending || !replyText.trim()}
-                  className="text-sm font-sans px-5 py-2 rounded-lg disabled:opacity-50"
+                  className="text-sm font-sans font-bold px-5 py-2 rounded-lg disabled:opacity-50"
                   style={{ backgroundColor: '#c5a059', color: '#0a0a0a' }}
                 >{sending ? 'Sending...' : 'Send Reply'}</button>
               </div>
