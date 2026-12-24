@@ -101,8 +101,8 @@ export default function Layout({ children, dark = false }) {
           <div>
             <h4 className="text-[#c5a059] text-xs uppercase tracking-[0.4em] mb-10 font-bold">Private Studio</h4>
              <p className="text-white/60 text-xl font-light leading-loose">
-               11726 St Charles Rock Rd, Suite F<br />
-               Bridgeton, MO 63044<br />
+               1194 St Louis Galleria St, Suite 39<br />
+               St. Louis, MO 63117<br />
               <a href="mailto:info@myhairloss.com" className="text-[#c5a059] hover:text-white transition-colors">info@myhairloss.com</a><br />
               <a href="tel:8782334247" className="text-white mt-6 block font-bold text-3xl hover:text-[#c5a059] transition-colors">(878) ADD-HAIR</a>
             </p>

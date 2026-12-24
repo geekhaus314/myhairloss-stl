@@ -35,7 +35,7 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Invalid input detected' }), { status: 400, headers })
   }
 
-  const locationLabel = cleanType === 'virtual' ? 'Virtual (Zoom/Phone)' : 'In-Person — 11726 St Charles Rock Rd, Suite F, Bridgeton, MO 63044'
+  const locationLabel = cleanType === 'virtual' ? 'Virtual (Zoom/Phone)' : 'In-Person — 1194 St Louis Galleria St, Suite 39, St. Louis, MO 63117'
 
   const adminBody = JSON.stringify({
     from: 'MYHAIRLOSS.COM <noreply@myhairloss.com>',
