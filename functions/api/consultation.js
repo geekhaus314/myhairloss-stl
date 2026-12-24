@@ -34,9 +34,12 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Invalid input detected' }), { status: 400, headers })
   }
 
+  // Destination for consultation inquiries — override via Cloudflare env ADMIN_EMAIL if needed
+  const adminEmail = env.ADMIN_EMAIL || 'myhairloss@icloud.com'
+
   const emailBody = JSON.stringify({
     from: 'MYHAIRLOSS.COM <noreply@myhairloss.com>',
-    to: ['contact@myhairloss.com'],
+    to: [adminEmail],
     replyTo: email,
     subject: `Consultation: ${cleanName} - ${cleanType || 'Hair Loss'}`,
     text: `Consultation Inquiry — MYHAIRLOSS.COM\n\nName: ${cleanName}\nEmail: ${email}\nPhone: ${cleanPhone || 'N/A'}\nHair Loss Type: ${cleanType || 'N/A'}\nDuration: ${cleanTimeframe || 'N/A'}\nPreferred Contact: ${cleanContact}\n\nConcerns:\n${cleanConcerns}`,

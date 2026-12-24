@@ -37,9 +37,12 @@ export async function onRequest(context) {
 
   const locationLabel = cleanType === 'virtual' ? 'Virtual (Zoom/Phone)' : 'In-Person — 1194 St Louis Galleria St, Suite 39, St. Louis, MO 63117'
 
+  // Destination for booking notifications — override via Cloudflare env ADMIN_EMAIL if needed
+  const adminEmail = env.ADMIN_EMAIL || 'myhairloss@icloud.com'
+
   const adminBody = JSON.stringify({
     from: 'MYHAIRLOSS.COM <noreply@myhairloss.com>',
-    to: ['booking@myhairloss.com'],
+    to: [adminEmail],
     replyTo: email,
     subject: `Booking: ${cleanService} — ${cleanName} (${cleanDate} @ ${cleanTime})`,
     text: `New Booking Request — MYHAIRLOSS.COM\n\nClient: ${cleanName}\nEmail: ${email}\nPhone: ${cleanPhone || 'N/A'}\nService: ${cleanService}\nType: ${locationLabel}\nDate: ${cleanDate}\nTime: ${cleanTime}\n\nNotes:\n${cleanMessage || 'None'}`,

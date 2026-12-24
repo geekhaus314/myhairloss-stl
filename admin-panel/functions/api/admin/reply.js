@@ -45,7 +45,8 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({ message: 'Invalid input' }), { status: 400, headers })
   }
 
-  const adminEmail = env.ADMIN_EMAIL || 'brian@myhairloss.com'
+  // From address for admin replies — override via Cloudflare env ADMIN_EMAIL if needed
+  const adminEmail = env.ADMIN_EMAIL || 'myhairloss@icloud.com'
 
   const emailBody = JSON.stringify({
     from: `Brian Ivie <${adminEmail}>`,

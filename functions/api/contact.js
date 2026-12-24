@@ -40,7 +40,8 @@ export async function onRequest(context) {
     ? `Feedback from ${cleanName}`
     : `New Inquiry from ${cleanName}`
 
-  const adminEmail = env.ADMIN_EMAIL || 'contact@myhairloss.com'
+  // Destination for form submissions — override via Cloudflare env ADMIN_EMAIL if needed
+  const adminEmail = env.ADMIN_EMAIL || 'myhairloss@icloud.com'
 
   const emailBody = JSON.stringify({
     from: 'myhairloss.com <noreply@myhairloss.com>',
