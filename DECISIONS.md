@@ -1,5 +1,10 @@
 # Decisions
 
+## 2026-12-24 — Admin made easy for Brian (tech-light access)
+**What:** Extended admin session from 24 hours to 90 days in `lib/security.js`. Improved `/admin` login UI: larger fields, Show/Hide password toggle, explicit "stays signed in ~3 months" copy, bookmark + Add to Home Screen instructions, and confirm dialog before Sign Out so he does not log out by accident.
+**Why:** Brian is not technical and struggled to find the page or remember/re-enter the password daily.
+**Watch:** `ADMIN_PASSWORD` still lives only in Cloudflare Pages env. Set a simple memorable value (e.g. something he chooses) and text it to him once; after one successful login he should not need it for months. Deploy required for these code changes to go live.
+
 ## 2026-12-23 — Studio relocated to St. Louis Galleria
 **What:** Replaced Bridgeton address (11726 St Charles Rock Rd, Suite F, Bridgeton, MO 63044) with 1194 St Louis Galleria St, Suite 39, St. Louis, MO 63117 across footer, contact, booking, homepage, booking emails, LocalBusiness JSON-LD, geo meta tags, and FAQ copy. Coordinates updated to ~38.6350, -90.3473 (Saint Louis Galleria).
 **Why:** Client moved into a private suite at Salons by JC inside the Saint Louis Galleria (Richmond Heights).
