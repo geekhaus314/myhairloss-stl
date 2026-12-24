@@ -6,6 +6,7 @@ export default function Admin() {
   const [loggedIn, setLoggedIn] = useState(false)
   const [token, setToken] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -14,13 +15,12 @@ export default function Admin() {
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState('')
 
-  // Use localStorage so Brian stays logged in across browser closes
+  // Stay logged in across browser closes (localStorage) for up to 90 days
   useEffect(() => {
     const saved = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token')
     if (saved) {
       setToken(saved)
       setLoggedIn(true)
-      // Migrate old sessionStorage tokens
       localStorage.setItem('admin_token', saved)
       sessionStorage.removeItem('admin_token')
     }
@@ -43,7 +43,7 @@ export default function Admin() {
         setLoggedIn(true)
         setPassword('')
       } else {
-        setError(json.message || 'Wrong password — try again, or text Jake if you forgot it.')
+        setError(json.message || 'Wrong password. Try again, or text Jake and he will reset it for you.')
       }
     } catch {
       setError('Could not connect. Check your internet and try again.')
@@ -62,8 +62,8 @@ export default function Admin() {
         setData(json)
         setError('')
       } else {
-        setError('Session expired — please sign in again.')
-        handleLogout()
+        setError('Your session expired. Please sign in again (it only happens about every 3 months).')
+        handleLogout(true)
       }
     } catch {
       setError('Failed to load messages. Check your internet.')
@@ -75,7 +75,8 @@ export default function Admin() {
     if (loggedIn && token) fetchData()
   }, [loggedIn, token])
 
-  const handleLogout = () => {
+  const handleLogout = (skipConfirm) => {
+    if (!skipConfirm && !window.confirm('Sign out? You will need the password to get back in.')) return
     localStorage.removeItem('admin_token')
     sessionStorage.removeItem('admin_token')
     setToken('')
@@ -122,42 +123,62 @@ export default function Admin() {
   if (!loggedIn) {
     return (
       <Layout dark={true}>
-        <Head><title>Admin Login | Brian Ivie Hair</title></Head>
+        <Head><title>Your Inbox | Brian Ivie Hair</title></Head>
         <main className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#0a0a0a' }}>
-          <div className="w-full max-w-md p-10 rounded-xl border" style={{ backgroundColor: 'rgba(253,253,251,0.03)', borderColor: 'rgba(197,160,89,0.2)' }}>
-            <h1 className="text-3xl font-serif mb-2 text-center" style={{ color: '#fdfdfb' }}>Your Inbox</h1>
-            <p className="text-center text-sm mb-8" style={{ color: 'rgba(253,253,251,0.45)' }}>
-              Sign in to see booking requests and messages from the website.
+          <div className="w-full max-w-md p-8 sm:p-10 rounded-xl border" style={{ backgroundColor: 'rgba(253,253,251,0.03)', borderColor: 'rgba(197,160,89,0.2)' }}>
+            <h1 className="text-3xl sm:text-4xl font-serif mb-2 text-center" style={{ color: '#fdfdfb' }}>Your Inbox</h1>
+            <p className="text-center text-base mb-2" style={{ color: 'rgba(253,253,251,0.55)' }}>
+              See booking requests and messages from the website.
+            </p>
+            <p className="text-center text-sm mb-8" style={{ color: 'rgba(253,253,251,0.4)' }}>
+              After you sign in once, this page remembers you for about 3 months.
             </p>
             <form onSubmit={handleLogin}>
-              <label className="block text-xs uppercase tracking-widest font-bold mb-2" style={{ color: 'rgba(253,253,251,0.5)' }}>
+              <label className="block text-sm font-sans font-medium mb-2" style={{ color: 'rgba(253,253,251,0.7)' }}>
                 Password
               </label>
-              <input
-                type="password"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-5 py-4 rounded-lg text-base font-sans border mb-4 focus:outline-none"
-                style={{ backgroundColor: 'rgba(253,253,251,0.06)', borderColor: 'rgba(197,160,89,0.25)', color: '#fdfdfb', fontSize: '18px' }}
-                autoFocus
-                autoComplete="current-password"
-              />
+              <div className="relative mb-3">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Type your password here"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-5 py-4 pr-24 rounded-lg font-sans border focus:outline-none"
+                  style={{ backgroundColor: 'rgba(253,253,251,0.06)', borderColor: 'rgba(197,160,89,0.25)', color: '#fdfdfb', fontSize: '18px' }}
+                  autoFocus
+                  autoComplete="current-password"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-sans px-2 py-1 rounded"
+                  style={{ color: '#c5a059' }}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
               {error && (
-                <p className="text-sm font-sans mb-4 leading-relaxed" style={{ color: 'rgba(220,100,100,0.95)' }}>{error}</p>
+                <p className="text-sm font-sans mb-4 leading-relaxed p-3 rounded-lg" style={{ color: 'rgba(220,100,100,0.95)', backgroundColor: 'rgba(200,80,80,0.1)' }}>{error}</p>
               )}
               <button
                 type="submit"
                 disabled={loading || !password}
-                className="w-full text-base font-sans font-bold px-5 py-4 rounded-lg disabled:opacity-50"
+                className="w-full text-lg font-sans font-bold px-5 py-4 rounded-lg disabled:opacity-50"
                 style={{ backgroundColor: '#c5a059', color: '#0a0a0a' }}
               >
                 {loading ? 'Signing in...' : 'Sign In'}
               </button>
             </form>
-            <p className="mt-8 text-center text-xs leading-relaxed" style={{ color: 'rgba(253,253,251,0.35)' }}>
-              Bookmark this page: <strong style={{ color: '#c5a059' }}>myhairloss.com/admin</strong><br />
-              Forgot the password? Text or call Jake — he can reset it for you in under a minute.
+            <div className="mt-8 p-4 rounded-lg text-center" style={{ backgroundColor: 'rgba(197,160,89,0.08)', border: '1px solid rgba(197,160,89,0.15)' }}>
+              <p className="text-sm font-sans mb-2" style={{ color: 'rgba(253,253,251,0.6)' }}>Save this page so you can find it easily:</p>
+              <p className="text-base font-sans font-bold mb-1" style={{ color: '#c5a059' }}>myhairloss.com/admin</p>
+              <p className="text-xs font-sans leading-relaxed" style={{ color: 'rgba(253,253,251,0.4)' }}>
+                On your phone: open this page → tap the Share button → "Add to Home Screen".
+                On a computer: press Ctrl+D (or Cmd+D on Mac) to bookmark it.
+              </p>
+            </div>
+            <p className="mt-6 text-center text-sm leading-relaxed" style={{ color: 'rgba(253,253,251,0.4)' }}>
+              Forgot the password? Text or call Jake — he can reset it in under a minute.
             </p>
           </div>
         </main>
@@ -173,7 +194,7 @@ export default function Admin() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
             <div>
               <h1 className="text-3xl font-serif" style={{ color: '#fdfdfb' }}>Inbox</h1>
-              <p className="text-sm mt-1" style={{ color: 'rgba(253,253,251,0.4)' }}>Messages from the website</p>
+              <p className="text-sm mt-1" style={{ color: 'rgba(253,253,251,0.4)' }}>Messages from the website · You stay signed in automatically</p>
             </div>
             <div className="flex gap-3">
               <button
@@ -184,7 +205,7 @@ export default function Admin() {
                 Refresh
               </button>
               <button
-                onClick={handleLogout}
+                onClick={() => handleLogout(false)}
                 className="text-sm font-sans px-5 py-3 rounded-lg border"
                 style={{ borderColor: 'rgba(197,160,89,0.35)', color: 'rgba(253,253,251,0.7)' }}
               >
