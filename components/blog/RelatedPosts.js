@@ -4,11 +4,11 @@ export default function RelatedPosts({ posts }) {
   if (!posts || posts.length === 0) return null
 
   return (
-    <section className="mt-16 pt-12 border-t border-gray-100">
-      <h2 className="font-serif text-3xl text-[#1a1a1a] mb-8">Related Articles</h2>
-      <div className="grid md:grid-cols-3 gap-6">
-        {posts.map((post, i) => (
-          <PostCard key={post.slug} post={post} index={i} />
+    <section style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid var(--color-line)' }}>
+      <h2>Related Articles</h2>
+      <div>
+        {posts.map((post) => (
+          <PostCard key={post.slug} post={post} />
         ))}
       </div>
     </section>

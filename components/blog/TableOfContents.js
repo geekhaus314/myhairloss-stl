@@ -5,8 +5,8 @@ export default function TableOfContents({ headings }) {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveId(entry.target.id)
           }
@@ -26,22 +26,15 @@ export default function TableOfContents({ headings }) {
   if (!headings || headings.length === 0) return null
 
   return (
-    <nav className="sticky top-24">
-      <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1a1a1a]/40 mb-4">
-        On This Page
-      </h4>
-      <ul className="space-y-2">
-        {headings.map(heading => (
+    <nav className="sticky" style={{ position: 'sticky', top: '5.5rem' }} aria-label="On this page">
+      <h2 style={{ fontSize: '1rem', marginBottom: '0.75rem' }}>On This Page</h2>
+      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {headings.map((heading) => (
           <li key={heading.id}>
             <a
               href={`#${heading.id}`}
-              className={`text-sm transition-colors duration-200 block py-0.5 ${
-                heading.level === 3 ? 'pl-4' : ''
-              } ${
-                activeId === heading.id
-                  ? 'text-gold font-medium'
-                  : 'text-[#1a1a1a]/40 hover:text-[#1a1a1a]/70'
-              }`}
+              className={`toc-link${activeId === heading.id ? ' active' : ''}`}
+              style={heading.level === 3 ? { paddingLeft: '1.25rem' } : undefined}
             >
               {heading.text}
             </a>

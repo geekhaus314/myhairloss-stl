@@ -1,71 +1,96 @@
 import Head from 'next/head'
-import Link from 'next/link'
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Phone, Mail, MapPin, Send, CheckCircle } from 'lucide-react'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
 import Layout from '../components/Layout'
+import {
+  SITE_ADDRESS_LINE_1,
+  SITE_ADDRESS_LINE_2,
+  SITE_CONTACT_EMAIL,
+  SITE_PHONE_DISPLAY,
+  SITE_PHONE_TEL,
+} from '../lib/site'
+
+async function readErrorMessage(response, fallback) {
+  try {
+    const data = await response.json()
+    return data?.message || fallback
+  } catch (error) {
+    console.error('Could not parse error response', error)
+    return fallback
+  }
+}
 
 export default function Contact() {
-  const [status, setStatus] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [consultStatus, setConsultStatus] = useState(null);
-  const [consultLoading, setConsultLoading] = useState(false);
+  const [status, setStatus] = useState(null)
+  const [contactError, setContactError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [consultStatus, setConsultStatus] = useState(null)
+  const [consultError, setConsultError] = useState('')
+  const [consultLoading, setConsultLoading] = useState(false)
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData);
+    e.preventDefault()
+    setLoading(true)
+    setContactError('')
+    const formData = new FormData(e.target)
+    const data = Object.fromEntries(formData)
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+        body: JSON.stringify(data),
+      })
 
       if (response.ok) {
-        setStatus('success');
-        e.target.reset();
+        setStatus('success')
+        e.target.reset()
       } else {
-        setStatus('error');
+        setStatus('error')
+        setContactError(await readErrorMessage(response, 'Error sending inquiry. Please call (878) ADD-HAIR.'))
       }
-    } catch {
-      setStatus('error');
+    } catch (error) {
+      console.error('Contact form failed', error)
+      setStatus('error')
+      setContactError('Error sending inquiry. Please call (878) ADD-HAIR.')
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const handleConsultSubmit = async (e) => {
-    e.preventDefault();
-    setConsultLoading(true);
-    const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData);
+    e.preventDefault()
+    setConsultLoading(true)
+    setConsultError('')
+    const formData = new FormData(e.target)
+    const data = Object.fromEntries(formData)
+    data.timeframe = data.duration
 
     try {
       const response = await fetch('/api/consultation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      });
+        body: JSON.stringify(data),
+      })
 
       if (response.ok) {
-        setConsultStatus('success');
-        e.target.reset();
+        setConsultStatus('success')
+        e.target.reset()
       } else {
-        setConsultStatus('error');
+        setConsultStatus('error')
+        setConsultError(await readErrorMessage(response, 'Error submitting request. Please call (878) ADD-HAIR.'))
       }
-    } catch {
-      setConsultStatus('error');
+    } catch (error) {
+      console.error('Consultation form failed', error)
+      setConsultStatus('error')
+      setConsultError('Error submitting request. Please call (878) ADD-HAIR.')
     } finally {
-      setConsultLoading(false);
+      setConsultLoading(false)
     }
-  };
+  }
 
   return (
-    <Layout dark={true}>
+    <Layout>
       <Head>
         <title>Contact Brian Ivie Hair &amp; Extensions | St. Louis Hair Restoration</title>
         <meta name="description" content="Schedule a free consultation with Brian Ivie in St. Louis. Hair loss assessment, treatment planning, and personalized solutions." />
@@ -81,199 +106,141 @@ export default function Contact() {
         <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
-      <main className="section-padding">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-            >
-              <h2 className="text-[#c5a059] text-sm uppercase tracking-[0.5em] mb-6 font-bold">Get In Touch</h2>
-              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] mb-12">Let&apos;s Discuss <br/><span className="italic font-serif font-light text-[#c5a059]">Your Look.</span></h1>
-              
-              <div className="space-y-12">
-                <div className="flex items-start gap-8">
-                  <div className="w-12 h-12 bg-[#0a0a0a] text-[#c5a059] flex items-center justify-center shrink-0">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Direct Line</p>
-                    <a href="tel:8782334247" className="text-3xl font-serif hover:text-[#c5a059] transition-colors">(878) ADD-HAIR</a>
-                  </div>
+      <main>
+        <section className="page-intro">
+          <div className="wrap">
+            <h1>Let&apos;s Discuss Your Look.</h1>
+            <p>Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis.</p>
+          </div>
+        </section>
+
+        <section className="section-tight">
+          <div className="wrap" style={{ display: 'grid', gap: '2.5rem' }}>
+            <div>
+              <h2>Get In Touch</h2>
+              <p>
+                <strong>Direct Line</strong><br />
+                <a href={`tel:${SITE_PHONE_TEL}`}>{SITE_PHONE_DISPLAY}</a>
+              </p>
+              <p>
+                <strong>Email</strong><br />
+                <a href={`mailto:${SITE_CONTACT_EMAIL}`}>{SITE_CONTACT_EMAIL}</a>
+              </p>
+              <p>
+                <strong>Private Studio</strong><br />
+                {SITE_ADDRESS_LINE_1}<br />
+                {SITE_ADDRESS_LINE_2}
+              </p>
+            </div>
+
+            <div>
+              <h2>Consultation Inquiry</h2>
+              <p>Free Consultation</p>
+              {consultStatus === 'success' ? (
+                <div className="alert alert-success" role="status">
+                  <h3 style={{ marginTop: 0 }}>Consultation Request Received</h3>
+                  <p>Brian will review your information and reach out within 24 hours.</p>
+                  <button type="button" className="btn btn-secondary" onClick={() => setConsultStatus(null)}>
+                    Submit Another Request
+                  </button>
                 </div>
+              ) : (
+                <form onSubmit={handleConsultSubmit} style={{ display: 'grid', gap: '1.15rem' }}>
+                  <div className="field">
+                    <label htmlFor="consult-name">Full Name</label>
+                    <input id="consult-name" type="text" name="name" required autoComplete="name" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="consult-email">Email</label>
+                    <input id="consult-email" type="email" name="email" required autoComplete="email" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="consult-phone">Phone</label>
+                    <input id="consult-phone" type="tel" name="phone" autoComplete="tel" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="consult-type">Type of Hair Loss</label>
+                    <select id="consult-type" name="hairLossType" required defaultValue="">
+                      <option value="">Select one...</option>
+                      <option value="Male Pattern Baldness">Male Pattern Baldness</option>
+                      <option value="Female Pattern Hair Loss">Female Pattern Hair Loss</option>
+                      <option value="Thinning All Over">Thinning All Over</option>
+                      <option value="Patchy Hair Loss">Patchy Hair Loss</option>
+                      <option value="Postpartum">Postpartum</option>
+                      <option value="Menopause">Menopause</option>
+                      <option value="Medical Condition">Medical Condition</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="consult-duration">How Long Have You Noticed This?</label>
+                    <select id="consult-duration" name="duration" required defaultValue="">
+                      <option value="">Select one...</option>
+                      <option value="Recently noticed">Recently noticed</option>
+                      <option value="6 months">6 months</option>
+                      <option value="1-2 years">1-2 years</option>
+                      <option value="3+ years">3+ years</option>
+                      <option value="5+ years">5+ years</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="consult-concerns">Additional Concerns</label>
+                    <textarea id="consult-concerns" name="concerns" rows={4} required />
+                  </div>
+                  <button type="submit" disabled={consultLoading} className="btn btn-primary">
+                    {consultLoading ? 'Submitting...' : 'Request Consultation'}
+                  </button>
+                  {consultStatus === 'error' && (
+                    <p className="alert alert-error" role="alert">{consultError}</p>
+                  )}
+                </form>
+              )}
+              <p className="lede" style={{ marginTop: '1rem', fontSize: '0.95rem' }}>
+                Brian Ivie is a hair restoration specialist, not a medical doctor. For medical concerns, please consult a healthcare provider.
+              </p>
+            </div>
 
-                <div className="flex items-start gap-8">
-                  <div className="w-12 h-12 bg-[#0a0a0a] text-[#c5a059] flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Email</p>
-                    <p className="text-xl font-serif leading-relaxed">
-                      <a href="mailto:contact@myhairloss.com" className="hover:text-[#c5a059] transition-colors">contact@myhairloss.com</a>
-                    </p>
-                  </div>
+            <div>
+              <h2>Send a Message</h2>
+              <p>General Inquiry</p>
+              {status === 'success' ? (
+                <div className="alert alert-success" role="status">
+                  <h3 style={{ marginTop: 0 }}>Inquiry Received</h3>
+                  <p>Brian will reach out to you personally within 24 hours.</p>
+                  <button type="button" className="btn btn-secondary" onClick={() => setStatus(null)}>
+                    Send Another Message
+                  </button>
                 </div>
-
-                <div className="flex items-start gap-8">
-                  <div className="w-12 h-12 bg-[#0a0a0a] text-[#c5a059] flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
+              ) : (
+                <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '1.15rem' }}>
+                  <input type="hidden" name="type" value="contact" />
+                  <div className="field">
+                    <label htmlFor="contact-name">Full Name</label>
+                    <input id="contact-name" type="text" name="name" required autoComplete="name" />
                   </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-gray-400 mb-2">Private Studio</p>
-                    <p className="text-2xl font-serif leading-relaxed">
-                      1194 St Louis Galleria St, Suite 39<br/>
-                      St. Louis, MO 63117
-                    </p>
+                  <div className="field">
+                    <label htmlFor="contact-phone">Phone Number</label>
+                    <input id="contact-phone" type="tel" name="phone" required autoComplete="tel" />
                   </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <div className="space-y-16">
-              {/* Consultation Inquiry */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="bg-[#0a0a0a] p-12 md:p-16 text-white border border-[#333]"
-              >
-                <h2 className="text-[#c5a059] text-sm uppercase tracking-[0.5em] mb-4 font-bold">Free Consultation</h2>
-                <h3 className="text-3xl font-serif mb-8">Consultation Inquiry</h3>
-
-                {consultStatus === 'success' ? (
-                  <div className="text-center py-16">
-                    <div className="w-20 h-20 bg-green-900/30 text-green-400 rounded-full flex items-center justify-center mx-auto mb-8">
-                      <CheckCircle className="w-10 h-10" />
-                    </div>
-                    <h3 className="text-2xl font-serif mb-4">Consultation Request Received</h3>
-                    <p className="text-gray-400 font-normal">Brian will review your information and reach out within 24 hours.</p>
-                    <button onClick={() => setConsultStatus(null)} className="mt-8 text-xs font-bold uppercase tracking-widest text-[#c5a059] hover:text-white transition-colors">Submit Another Request</button>
+                  <div className="field">
+                    <label htmlFor="contact-email">Email Address</label>
+                    <input id="contact-email" type="email" name="email" required autoComplete="email" />
                   </div>
-                ) : (
-                  <form onSubmit={handleConsultSubmit} className="space-y-8">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                      <div className="space-y-3">
-                        <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Full Name</label>
-                        <input type="text" name="name" required className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="John Doe" />
-                      </div>
-                      <div className="space-y-3">
-                        <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Email</label>
-                        <input type="email" name="email" required className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="john@example.com" />
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Phone</label>
-                      <input type="tel" name="phone" className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(878) 233-4247" />
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Type of Hair Loss</label>
-                      <select name="hairLossType" required className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light appearance-none">
-                        <option value="" className="bg-[#0a0a0a]">Select one...</option>
-                        <option value="Male Pattern Baldness" className="bg-[#0a0a0a]">Male Pattern Baldness</option>
-                        <option value="Female Pattern Hair Loss" className="bg-[#0a0a0a]">Female Pattern Hair Loss</option>
-                        <option value="Thinning All Over" className="bg-[#0a0a0a]">Thinning All Over</option>
-                        <option value="Patchy Hair Loss" className="bg-[#0a0a0a]">Patchy Hair Loss</option>
-                        <option value="Postpartum" className="bg-[#0a0a0a]">Postpartum</option>
-                        <option value="Menopause" className="bg-[#0a0a0a]">Menopause</option>
-                        <option value="Medical Condition" className="bg-[#0a0a0a]">Medical Condition</option>
-                        <option value="Other" className="bg-[#0a0a0a]">Other</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">How Long Have You Noticed This?</label>
-                      <select name="duration" required className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light appearance-none">
-                        <option value="" className="bg-[#0a0a0a]">Select one...</option>
-                        <option value="Recently noticed" className="bg-[#0a0a0a]">Recently noticed</option>
-                        <option value="6 months" className="bg-[#0a0a0a]">6 months</option>
-                        <option value="1-2 years" className="bg-[#0a0a0a]">1-2 years</option>
-                        <option value="3+ years" className="bg-[#0a0a0a]">3+ years</option>
-                        <option value="5+ years" className="bg-[#0a0a0a]">5+ years</option>
-                      </select>
-                    </div>
-
-                    <div className="space-y-3">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-500">Additional Concerns</label>
-                      <textarea name="concerns" rows="4" className="w-full bg-transparent border-b border-gray-700 py-3 text-white focus:border-[#c5a059] outline-none transition-colors font-light resize-none" placeholder="Tell us about your concerns or goals..."></textarea>
-                    </div>
-
-                    <button type="submit" disabled={consultLoading} className="w-full bg-[#c5a059] text-[#0a0a0a] py-4 rounded font-bold uppercase tracking-widest text-sm hover:bg-[#d4b46a] transition-colors flex items-center justify-center gap-3 disabled:opacity-50">
-                      {consultLoading ? 'Submitting...' : (
-                        <>
-                          Request Consultation <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-
-                    {consultStatus === 'error' && (
-                      <p className="text-red-400 text-xs text-center font-bold uppercase tracking-widest">Error submitting request. Please call (878) ADD-HAIR.</p>
-                    )}
-                  </form>
-                )}
-
-                <p className="text-gray-600 text-xs mt-6 leading-relaxed">
-                  Brian Ivie is a hair restoration specialist, not a medical doctor. For medical concerns, please consult a healthcare provider.
-                </p>
-              </motion.div>
-
-              {/* General Contact Form */}
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="bg-white p-12 md:p-20 card-shadow border border-gray-100"
-              >
-                <h2 className="text-[#c5a059] text-sm uppercase tracking-[0.5em] mb-4 font-bold">General Inquiry</h2>
-                <h3 className="text-3xl font-serif mb-8">Send a Message</h3>
-
-                {status === 'success' ? (
-                  <div className="text-center py-20">
-                    <div className="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-8">
-                      <CheckCircle className="w-10 h-10" />
-                    </div>
-                    <h3 className="text-3xl font-bold mb-4">Inquiry Received</h3>
-                    <p className="text-gray-500 font-normal">Brian will reach out to you personally within 24 hours.</p>
-                    <button onClick={() => setStatus(null)} className="mt-10 text-xs font-bold uppercase tracking-widest text-[#c5a059]">Send Another Message</button>
+                  <div className="field">
+                    <label htmlFor="contact-message">How can we help?</label>
+                    <textarea id="contact-message" name="message" rows={4} required />
                   </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-10">
-                    <input type="hidden" name="type" value="contact" />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                      <div className="space-y-4">
-                        <label className="text-[10px] uppercase tracking-widest font-bold text-gray-400">Full Name</label>
-                        <input type="text" name="name" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="John Doe" />
-                      </div>
-                      <div className="space-y-4">
-                        <label className="text-[10px] uppercase tracking-widest font-bold text-gray-400">Phone Number</label>
-                        <input type="tel" name="phone" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="(878) 233-4247" />
-                      </div>
-                    </div>
-                    <div className="space-y-4">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-400">Email Address</label>
-                      <input type="email" name="email" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light" placeholder="john@example.com" />
-                    </div>
-                    <div className="space-y-4">
-                      <label className="text-[10px] uppercase tracking-widest font-bold text-gray-400">How can we help?</label>
-                      <textarea name="message" rows="4" required className="w-full bg-transparent border-b border-gray-200 py-4 focus:border-[#c5a059] outline-none transition-colors font-light resize-none" placeholder="Describe your hair restoration goals..."></textarea>
-                    </div>
-                    
-                    <button type="submit" disabled={loading} className="btn-primary w-full flex items-center justify-center gap-4">
-                      {loading ? 'Processing...' : (
-                        <>
-                          Send Executive Inquiry <Send className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-                    
-                    {status === 'error' && (
-                      <p className="text-red-500 text-xs text-center font-bold uppercase tracking-widest">Error sending inquiry. Please call (878) ADD-HAIR.</p>
-                    )}
-                  </form>
-                )}
-              </motion.div>
+                  <button type="submit" disabled={loading} className="btn btn-primary">
+                    {loading ? 'Processing...' : 'Send Executive Inquiry'}
+                  </button>
+                  {status === 'error' && (
+                    <p className="alert alert-error" role="alert">{contactError}</p>
+                  )}
+                </form>
+              )}
             </div>
           </div>
-        </div>
+        </section>
       </main>
     </Layout>
   )

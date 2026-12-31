@@ -1,12 +1,12 @@
 export default function Citation({ url, title, number }) {
   return (
-    <sup className="ml-0.5">
+    <sup style={{ marginLeft: '0.15rem' }}>
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-gold hover:text-gold-light text-[10px] font-bold transition-colors"
         title={title}
+        style={{ color: 'var(--color-pine)', fontWeight: 600, fontSize: '0.75rem' }}
       >
         [{number}]
       </a>
@@ -18,18 +18,12 @@ export function SourceList({ sources }) {
   if (!sources || sources.length === 0) return null
 
   return (
-    <div className="mt-12 pt-8 border-t border-gray-100">
-      <h3 className="font-serif text-xl text-[#1a1a1a] mb-4">Sources</h3>
-      <ol className="space-y-2 text-sm text-[#1a1a1a]/60">
+    <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--color-line)' }}>
+      <h3>Sources</h3>
+      <ol>
         {sources.map((source, i) => (
-          <li key={i} className="flex gap-2">
-            <span className="text-gold font-bold text-xs mt-0.5">[{i + 1}]</span>
-            <a
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-gold transition-colors underline decoration-gray-200 underline-offset-2"
-            >
+          <li key={source.url || i}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
               {source.title}
             </a>
           </li>

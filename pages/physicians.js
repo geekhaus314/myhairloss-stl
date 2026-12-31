@@ -3,9 +3,46 @@ import Link from 'next/link'
 import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
 import Layout from '../components/Layout'
 
+const benefits = [
+  'Comprehensive patient care',
+  'Improved patient satisfaction',
+  'Increased patient retention',
+  'Referral revenue opportunities',
+  'Practice differentiation',
+  'Better treatment outcomes',
+  'Coordinated patient care',
+]
+
+const models = [
+  {
+    title: 'Basic Referral',
+    desc: 'Refer patients to Brian Ivie Hair & Extensions. We provide exceptional service; patients return to you with improved outcomes.',
+    features: ['No formal agreement', 'Mutual benefit through patient satisfaction', 'Direct referral link'],
+  },
+  {
+    title: 'Preferred Provider',
+    desc: 'Formal partnership with dedicated support, priority scheduling, and referral commission.',
+    features: ['Referral commission (15-25%)', 'Dedicated support', 'Priority patient scheduling', 'Joint marketing materials'],
+  },
+  {
+    title: 'Clinical Collaboration',
+    desc: 'Full integration with shared patient data, outcome tracking, and co-marketing.',
+    features: ['Bi-directional referrals', 'Outcome tracking', 'Joint webinars', 'Published case studies'],
+  },
+]
+
+const reasons = [
+  { title: '15+ Years Experience', desc: 'Expert in hair replacement, restoration, and custom solutions.' },
+  { title: '100% Custom Solutions', desc: 'Every unit individually molded and perfected for each patient.' },
+  { title: 'Medical-Grade Quality', desc: 'Professional standards, HIPAA compliance, and clinical expertise.' },
+  { title: 'Patient-Focused', desc: 'Compassionate care with focus on patient satisfaction and outcomes.' },
+  { title: 'Reliable Partner', desc: 'Consistent, professional service your patients can trust.' },
+  { title: 'St. Louis Based', desc: 'Local partner serving your community.' },
+]
+
 export default function Physicians() {
   return (
-    <Layout dark={true}>
+    <Layout>
       <Head>
         <title>Physician Partnership Program | Brian Ivie Hair &amp; Extensions — St. Louis</title>
         <meta name="description" content="Partner with Brian Ivie Hair & Extensions for comprehensive hair loss care. Physician referral program for St. Louis dermatologists and medical professionals." />
@@ -21,218 +58,85 @@ export default function Physicians() {
         <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
-      {/* Hero */}
-      <section style={{
-        padding: '4rem 0',
-        background: 'linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%)',
-        textAlign: 'center',
-        borderBottom: '1px solid #333'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h1 style={{ fontSize: '3rem', marginBottom: '1rem', fontFamily: "'Playfair Display', serif" }}>
-            Physician Partnership Program
-          </h1>
-          <p style={{ fontSize: '1.1rem', color: '#d1d5db', maxWidth: '700px', margin: '0 auto' }}>
-            Expand your hair loss treatment offerings with a trusted partner. Offer your patients comprehensive care—medical treatment + aesthetic restoration.
-          </p>
-        </div>
-      </section>
+      <main>
+        <section className="page-intro">
+          <div className="wrap">
+            <h1>Physician Partnership Program</h1>
+            <p>
+              Expand your hair loss treatment offerings with a trusted partner. Offer your patients comprehensive care—medical treatment + aesthetic restoration.
+            </p>
+          </div>
+        </section>
 
-      {/* The Problem */}
-      <section style={{ padding: '5rem 0' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h2 style={{ marginBottom: '2rem', fontSize: '2.5rem', fontFamily: "'Playfair Display', serif", textAlign: 'center' }}>
-            The Challenge
-          </h2>
-          <div style={{
-            background: 'linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%)',
-            border: '1px solid #333',
-            borderRadius: '0.75rem',
-            padding: '3rem',
-            marginBottom: '3rem'
-          }}>
-            <p style={{ color: '#d1d5db', lineHeight: 1.8, fontSize: '1.05rem', marginBottom: '1rem' }}>
+        <section className="section-tight">
+          <div className="wrap-narrow">
+            <h2>The Challenge</h2>
+            <p className="lede">
               Hair loss patients seeking medical treatment face a critical gap. While finasteride, minoxidil, microneedling, and other clinical treatments address the underlying biology, they often take months to show results. Patients become frustrated waiting and seek alternative solutions independently.
             </p>
-            <p style={{ color: '#d1d5db', lineHeight: 1.8, fontSize: '1.05rem' }}>
-              <strong style={{ color: '#d4af37' }}>The Result:</strong> Patients find low-quality providers, lose confidence in your treatment plan, and you lose touch with them during a critical period.
+            <p className="lede">
+              <strong>The Result:</strong> Patients find low-quality providers, lose confidence in your treatment plan, and you lose touch with them during a critical period.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* The Solution */}
-      <section style={{ padding: '5rem 0', background: 'linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h2 style={{ marginBottom: '3rem', fontSize: '2.5rem', fontFamily: "'Playfair Display', serif", textAlign: 'center' }}>
-            The Solution
-          </h2>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '2rem',
-            alignItems: 'center'
-          }}>
-            <div>
-              <p style={{ marginBottom: '1rem', color: '#d1d5db', lineHeight: 1.8, fontSize: '1.05rem' }}>
-                <strong style={{ color: '#d4af37' }}>Brian Ivie Hair &amp; Extensions</strong> bridges this gap by offering custom hair systems, professional styling, and medical-grade wig fitting. By partnering with us, you can refer patients to a trusted specialist who complements—not competes with—your medical treatment.
-              </p>
-              <p style={{ marginBottom: '1rem', color: '#d1d5db', lineHeight: 1.8, fontSize: '1.05rem' }}>
-                Your patients receive immediate confidence restoration while medical treatments work. They stay engaged, satisfied, and loyal. And they return to you with better outcomes.
-              </p>
-            </div>
-            <div style={{
-              background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
-              border: '1px solid #333',
-              borderRadius: '0.75rem',
-              padding: '2rem'
-            }}>
-              <h3 style={{ color: '#d4af37', marginBottom: '1rem', fontFamily: "'Playfair Display', serif" }}>
-                Partnership Benefits
-              </h3>
-              <ul style={{ listStyle: 'none', padding: 0 }}>
-                {[
-                  'Comprehensive patient care',
-                  'Improved patient satisfaction',
-                  'Increased patient retention',
-                  'Referral revenue opportunities',
-                  'Practice differentiation',
-                  'Better treatment outcomes',
-                  'Coordinated patient care'
-                ].map((benefit, idx) => (
-                  <li key={idx} style={{ marginBottom: '0.75rem', color: '#d1d5db', display: 'flex', alignItems: 'center' }}>
-                    <span style={{ color: '#d4af37', marginRight: '0.75rem', fontSize: '1.2rem' }}>✓</span>
-                    {benefit}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
+          <div className="wrap">
+            <h2>The Solution</h2>
+            <p className="lede">
+              <strong>Brian Ivie Hair &amp; Extensions</strong> bridges this gap by offering custom hair systems, professional styling, and medical-grade wig fitting. By partnering with us, you can refer patients to a trusted specialist who complements—not competes with—your medical treatment.
+            </p>
+            <p className="lede">
+              Your patients receive immediate confidence restoration while medical treatments work. They stay engaged, satisfied, and loyal. And they return to you with better outcomes.
+            </p>
+            <h3>Partnership Benefits</h3>
+            <ul className="feature-list">
+              {benefits.map((benefit) => (
+                <li key={benefit}>{benefit}</li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Partnership Models */}
-      <section style={{ padding: '5rem 0' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h2 style={{ marginBottom: '3rem', fontSize: '2.5rem', fontFamily: "'Playfair Display', serif", textAlign: 'center' }}>
-            Partnership Models
-          </h2>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '2rem'
-          }}>
-            {[
-              {
-                title: 'Basic Referral',
-                desc: 'Refer patients to Brian Ivie Hair &amp; Extensions. We provide exceptional service; patients return to you with improved outcomes.',
-                features: ['No formal agreement', 'Mutual benefit through patient satisfaction', 'Direct referral link']
-              },
-              {
-                title: 'Preferred Provider',
-                desc: 'Formal partnership with dedicated support, priority scheduling, and referral commission.',
-                features: ['Referral commission (15-25%)', 'Dedicated support', 'Priority patient scheduling', 'Joint marketing materials']
-              },
-              {
-                title: 'Clinical Collaboration',
-                desc: 'Full integration with shared patient data, outcome tracking, and co-marketing.',
-                features: ['Bi-directional referrals', 'Outcome tracking', 'Joint webinars', 'Published case studies']
-              }
-            ].map((model, idx) => (
-              <div key={idx} style={{
-                background: 'linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%)',
-                border: '1px solid #333',
-                borderRadius: '0.75rem',
-                padding: '2rem'
-              }}>
-                <h3 style={{ marginBottom: '1rem', fontSize: '1.25rem', fontFamily: "'Playfair Display', serif", color: '#d4af37' }}>
-                  {model.title}
-                </h3>
-                <p style={{ marginBottom: '1.5rem', color: '#d1d5db', lineHeight: 1.6 }}>
-                  {model.desc}
-                </p>
-                <ul style={{ listStyle: 'none', padding: 0 }}>
-                  {model.features.map((feature, i) => (
-                    <li key={i} style={{ marginBottom: '0.5rem', color: '#d1d5db', fontSize: '0.95rem', display: 'flex', alignItems: 'center' }}>
-                      <span style={{ color: '#d4af37', marginRight: '0.5rem' }}>•</span>
-                      {feature}
-                    </li>
+        <section className="section">
+          <div className="wrap">
+            <h2>Partnership Models</h2>
+            {models.map((model) => (
+              <article key={model.title} style={{ padding: '1.5rem 0', borderTop: '1px solid var(--color-line)' }}>
+                <h3 style={{ marginTop: 0 }}>{model.title}</h3>
+                <p className="lede">{model.desc}</p>
+                <ul className="feature-list">
+                  {model.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Why Brian Ivie */}
-      <section style={{ padding: '5rem 0', background: 'linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%)' }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h2 style={{ marginBottom: '3rem', fontSize: '2.5rem', fontFamily: "'Playfair Display', serif", textAlign: 'center' }}>
-            Why Partner with Brian Ivie Hair &amp; Extensions
-          </h2>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '2rem'
-          }}>
-            {[
-              { title: '15+ Years Experience', desc: 'Expert in hair replacement, restoration, and custom solutions.' },
-              { title: '100% Custom Solutions', desc: 'Every unit individually molded and perfected for each patient.' },
-              { title: 'Medical-Grade Quality', desc: 'Professional standards, HIPAA compliance, and clinical expertise.' },
-              { title: 'Patient-Focused', desc: 'Compassionate care with focus on patient satisfaction and outcomes.' },
-              { title: 'Reliable Partner', desc: 'Consistent, professional service your patients can trust.' },
-              { title: 'St. Louis Based', desc: 'Local partner serving your community.' }
-            ].map((item, idx) => (
-              <div key={idx} style={{
-                background: 'linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%)',
-                border: '1px solid #333',
-                borderRadius: '0.75rem',
-                padding: '2rem'
-              }}>
-                <h3 style={{ marginBottom: '0.75rem', fontSize: '1.1rem', fontFamily: "'Playfair Display', serif", color: '#d4af37' }}>
-                  {item.title}
-                </h3>
-                <p style={{ color: '#d1d5db', lineHeight: 1.6 }}>
-                  {item.desc}
-                </p>
-              </div>
+        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
+          <div className="wrap">
+            <h2>Why Partner with Brian Ivie Hair &amp; Extensions</h2>
+            {reasons.map((item) => (
+              <article key={item.title} style={{ padding: '1.15rem 0', borderTop: '1px solid var(--color-line)' }}>
+                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
+                <p className="lede" style={{ marginBottom: 0 }}>{item.desc}</p>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section style={{
-        padding: '4rem 0',
-        background: 'linear-gradient(135deg, #d4af37 0%, #e5c158 100%)',
-        textAlign: 'center'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 2rem' }}>
-          <h2 style={{ color: '#0a0a0a', marginBottom: '1rem', fontSize: '2.5rem', fontFamily: "'Playfair Display', serif" }}>
-            Ready to Expand Your Treatment Offerings?
-          </h2>
-          <p style={{ color: '#0a0a0a', marginBottom: '2rem', fontSize: '1.1rem' }}>
-            Let's discuss how a partnership with Brian Ivie Hair &amp; Extensions can benefit your practice and patients.
-          </p>
-          <Link href="/contact">
-            <button style={{
-              padding: '1rem 2.5rem',
-              background: '#0a0a0a',
-              color: '#d4af37',
-              border: 'none',
-              borderRadius: '0.5rem',
-              fontSize: '1.1rem',
-              fontWeight: 600,
-              cursor: 'pointer'
-            }}>
-              Schedule Consultation
-            </button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer */}
+        <section className="section">
+          <div className="wrap-narrow">
+            <h2>Ready to Expand Your Treatment Offerings?</h2>
+            <p className="lede">
+              Let&apos;s discuss how a partnership with Brian Ivie Hair &amp; Extensions can benefit your practice and patients.
+            </p>
+            <Link href="/contact" className="btn btn-primary">Schedule Consultation</Link>
+          </div>
+        </section>
+      </main>
     </Layout>
   )
 }
