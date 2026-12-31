@@ -1,7 +1,8 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
+import MediaSlot from '../components/MediaSlot'
 
 const approach = [
   {
@@ -65,11 +66,9 @@ export default function About() {
         <meta property="og:title" content="About Brian Ivie | Hair Restoration Specialist" />
         <meta property="og:description" content="A lifetime of hair restoration expertise spanning three generations in St. Louis. Custom hair systems, laser therapy, and compassionate care." />
         <meta property="og:url" content={`${SITE_URL}/about`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="About Brian Ivie | Hair Restoration Specialist" />
         <meta name="twitter:description" content="A lifetime of hair restoration expertise spanning three generations in St. Louis." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
       <main>
@@ -83,9 +82,7 @@ export default function About() {
               From House of Ivie in 1967 to today — a lifetime of family tradition.
             </p>
           </div>
-          <figure className="hero-photo">
-            <img src="/images/about-brian.jpg" alt="Brian Ivie" width={1254} height={1254} />
-          </figure>
+          <MediaSlot name="about-hero" />
         </section>
 
         <section className="section" style={{ borderTop: '1px solid var(--color-line)' }}>

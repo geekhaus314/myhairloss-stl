@@ -1,8 +1,9 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 import { SERVICES } from '../lib/site'
 import Layout from '../components/Layout'
+import MediaSlot from '../components/MediaSlot'
 
 export default function Services() {
   return (
@@ -15,11 +16,9 @@ export default function Services() {
         <meta property="og:title" content="Hair Restoration Services | Brian Ivie Hair & Extensions" />
         <meta property="og:description" content="Custom hair systems, laser therapy, extensions, and transplant consultations in St. Louis." />
         <meta property="og:url" content={`${SITE_URL}/services`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Hair Restoration Services | Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Custom hair systems, laser therapy, extensions, and transplant consultations in St. Louis." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
       <main>
@@ -34,16 +33,9 @@ export default function Services() {
 
         <section className="section-tight">
           <div className="wrap">
-            {SERVICES.map((service, index) => (
-              <article key={service.id} id={service.id} className={`service-row${index % 2 === 1 ? ' reverse' : ''}`}>
-                <div className="service-media">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width={service.imageWidth}
-                    height={service.imageHeight}
-                  />
-                </div>
+            {SERVICES.map((service) => (
+              <article key={service.id} id={service.id} className="service-row">
+                <MediaSlot name={`services-${service.id}`} />
                 <div>
                   <p style={{ margin: '0 0 0.5rem', color: 'var(--color-pine)', fontWeight: 600 }}>{service.subtitle}</p>
                   <h2 style={{ marginTop: 0 }}>{service.title}</h2>

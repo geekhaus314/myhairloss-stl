@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL, DEFAULT_OG_IMAGE, generateShopSchema } from '../lib/seo'
+import { SITE_URL, generateShopSchema } from '../lib/seo'
 import { products, shopServices, stockHairSystems, womenWigs } from '../lib/shop-catalog'
 import Layout from '../components/Layout'
 
@@ -148,11 +148,9 @@ export default function Shop() {
         <meta property="og:title" content="Shop | Brian Ivie Hair & Extensions" />
         <meta property="og:description" content="Professional hair care products, custom systems, and services from St. Louis's premier hair restoration specialist." />
         <meta property="og:url" content={`${SITE_URL}/shop`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Shop | Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Professional hair care products, custom systems, and services." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

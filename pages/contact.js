@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import { useState } from 'react'
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
 import {
   SITE_ADDRESS_LINE_1,
@@ -99,11 +99,9 @@ export default function Contact() {
         <meta property="og:title" content="Contact Brian Ivie Hair & Extensions" />
         <meta property="og:description" content="Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis." />
         <meta property="og:url" content={`${SITE_URL}/contact`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
       <main>

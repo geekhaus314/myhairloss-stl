@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { Menu, X } from 'lucide-react'
 import {
   NAV_LINKS,
   SITE_ADDRESS_LINE_1,
@@ -63,7 +62,13 @@ export default function Layout({ children }) {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.75" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.75" />
+              )}
+            </svg>
           </button>
         </div>
 
