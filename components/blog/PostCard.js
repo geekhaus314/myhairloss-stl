@@ -13,7 +13,7 @@ export default function PostCard({ post }) {
         </div>
         <h3 style={{ marginTop: 0 }}>{post.title}</h3>
         <p className="lede">{post.description}</p>
-        <p style={{ margin: 0, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
+        <p className="data" style={{ margin: 0, color: 'var(--color-muted)', fontSize: '0.875rem' }}>
           <time dateTime={post.date}>
             {new Date(post.date).toLocaleDateString('en-US', {
               year: 'numeric',

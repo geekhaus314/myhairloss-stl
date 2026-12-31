@@ -1,12 +1,12 @@
 import Script from 'next/script'
 import Head from 'next/head'
-import { IBM_Plex_Sans, Source_Serif_4 } from 'next/font/google'
+import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import '../styles/globals.css'
 
-const sourceSerif = Source_Serif_4({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-source-serif',
+  weight: ['500', '600', '700'],
+  variable: '--font-fraunces',
   display: 'swap',
 })
 
@@ -17,11 +17,18 @@ const ibmPlex = IBM_Plex_Sans({
   display: 'swap',
 })
 
+const ibmMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-ibm-mono',
+  display: 'swap',
+})
+
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function App({ Component, pageProps }) {
   return (
-    <div className={`${sourceSerif.variable} ${ibmPlex.variable}`}>
+    <div className={`${fraunces.variable} ${ibmPlex.variable} ${ibmMono.variable}`}>
       <Head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

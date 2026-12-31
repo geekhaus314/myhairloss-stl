@@ -1,6 +1,14 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import Head from 'next/head'
 import Layout from '../components/Layout'
+
+const INBOX_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'booking', label: 'Bookings' },
+  { id: 'consultation', label: 'Consultations' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'inquiry', label: 'Inquiries' },
+]
 
 export default function Admin() {
   const [loggedIn, setLoggedIn] = useState(false)
@@ -14,6 +22,7 @@ export default function Admin() {
   const [replyText, setReplyText] = useState('')
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState('')
+  const [inboxFilter, setInboxFilter] = useState('all')
 
   useEffect(() => {
     const saved = localStorage.getItem('admin_token') || sessionStorage.getItem('admin_token')
@@ -122,6 +131,12 @@ export default function Admin() {
     return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })
   }
 
+  const filteredMessages = useMemo(() => {
+    const messages = data?.messages || []
+    if (inboxFilter === 'all') return messages
+    return messages.filter((msg) => (msg.type || 'contact') === inboxFilter)
+  }, [data, inboxFilter])
+
   if (!loggedIn) {
     return (
       <Layout>
@@ -129,9 +144,11 @@ export default function Admin() {
         <main className="section">
           <div className="wrap-narrow">
             <h1>Your Inbox</h1>
+            <h2>Sign In</h2>
             <p className="lede">See booking requests and messages from the website.</p>
             <p>After you sign in once, this page remembers you for about 3 months.</p>
             <form onSubmit={handleLogin} style={{ display: 'grid', gap: '1rem', marginTop: '1.5rem' }}>
+              <h3>Password</h3>
               <div className="field">
                 <label htmlFor="admin-password">Password</label>
                 <input
@@ -196,22 +213,36 @@ export default function Admin() {
             <>
               <div style={{ display: 'grid', gap: '1rem', gridTemplateColumns: 'repeat(auto-fit, minmax(10rem, 1fr))', marginBottom: '2rem' }}>
                 <div className="alert">
-                  <p className="price">{data.inquiries || 0}</p>
+                  <p className="price data">{data.inquiries || 0}</p>
                   <p style={{ margin: 0 }}>Inquiries</p>
                 </div>
                 <div className="alert">
-                  <p className="price">{data.bookings || 0}</p>
+                  <p className="price data">{data.bookings || 0}</p>
                   <p style={{ margin: 0 }}>Bookings</p>
                 </div>
                 <div className="alert">
-                  <p className="price">{data.contacts || 0}</p>
+                  <p className="price data">{data.contacts || 0}</p>
                   <p style={{ margin: 0 }}>Contact</p>
                 </div>
               </div>
 
-              {data.messages && data.messages.length > 0 ? (
+              <div className="filter-row" role="group" aria-label="Inbox filters">
+                {INBOX_FILTERS.map((filter) => (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    className="filter-chip"
+                    aria-pressed={inboxFilter === filter.id}
+                    onClick={() => setInboxFilter(filter.id)}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
+              </div>
+
+              {filteredMessages.length > 0 ? (
                 <div style={{ display: 'grid', gap: '1rem' }}>
-                  {data.messages.map((msg) => (
+                  {filteredMessages.map((msg) => (
                     <article key={msg.id || `${msg.email}-${msg.createdAt}`} className="alert">
                       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem' }}>
                         <div>
@@ -225,7 +256,7 @@ export default function Admin() {
                           {msg.email && (
                             <button type="button" className="btn btn-primary" onClick={() => openReply(msg)}>Reply</button>
                           )}
-                          <span style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>{formatDate(msg.createdAt)}</span>
+                          <span className="data" style={{ color: 'var(--color-muted)', fontSize: '0.875rem' }}>{formatDate(msg.createdAt)}</span>
                         </div>
                       </div>
                       {msg.service && <p style={{ color: 'var(--color-pine)', fontWeight: 600 }}>{msg.service}</p>}
@@ -235,7 +266,7 @@ export default function Admin() {
                   ))}
                 </div>
               ) : (
-                <p className="lede">No messages yet</p>
+                <p className="lede">{inboxFilter === 'all' ? 'No messages yet' : 'No messages in this filter.'}</p>
               )}
             </>
           )}

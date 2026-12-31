@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import Layout from '../../components/Layout'
 import PostCard from '../../components/blog/PostCard'
+import ScrollSpy from '../../components/ScrollSpy'
 import { getAllPosts, getAllCategories } from '../../lib/posts'
 import { generateWebsiteSchema, SITE_URL, SITE_DESCRIPTION } from '../../lib/seo'
 
@@ -13,12 +14,22 @@ export async function getStaticProps() {
   return { props: { posts, categories } }
 }
 
+const BLOG_SECTIONS = [
+  { id: 'filters', label: 'Filters' },
+  { id: 'articles', label: 'Articles' },
+]
+
 export default function BlogIndex({ posts, categories }) {
   const router = useRouter()
-  const [search, setSearch] = useState('')
-  const [activeCategory, setActiveCategory] = useState('all')
   const queryCategory = typeof router.query.category === 'string' ? router.query.category : 'all'
-  const selectedCategory = activeCategory !== 'all' ? activeCategory : queryCategory
+  const querySearch = typeof router.query.q === 'string' ? router.query.q : ''
+  const [search, setSearch] = useState(querySearch)
+
+  useEffect(() => {
+    setSearch(querySearch)
+  }, [querySearch])
+
+  const selectedCategory = categories.some((cat) => cat.name === queryCategory) ? queryCategory : 'all'
 
   const filteredPosts = useMemo(() => posts.filter((post) => {
     const matchesSearch =
@@ -33,10 +44,20 @@ export default function BlogIndex({ posts, categories }) {
     return matchesSearch && matchesCategory
   }), [posts, search, selectedCategory])
 
-  const chooseCategory = (category) => {
-    setActiveCategory(category)
-    const nextQuery = category === 'all' ? {} : { category }
+  const syncQuery = (category, nextSearch) => {
+    const nextQuery = {}
+    if (category !== 'all') nextQuery.category = category
+    if (nextSearch) nextQuery.q = nextSearch
     router.replace({ pathname: '/blog', query: nextQuery }, undefined, { shallow: true })
+  }
+
+  const chooseCategory = (category) => {
+    syncQuery(category, search)
+  }
+
+  const onSearch = (value) => {
+    setSearch(value)
+    syncQuery(selectedCategory, value)
   }
 
   return (
@@ -69,52 +90,75 @@ export default function BlogIndex({ posts, categories }) {
           </div>
         </section>
 
-        <section className="section-tight">
-          <div className="wrap">
-            <div className="field" style={{ maxWidth: '24rem', marginBottom: '1.25rem' }}>
-              <label htmlFor="blog-search">Search articles</label>
-              <input
-                id="blog-search"
-                className="search-input"
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
+        <div className="wrap page-shell section-tight">
+          <ScrollSpy items={BLOG_SECTIONS} />
+          <div>
+            <section id="filters">
+              <div className="field" style={{ maxWidth: '24rem', marginBottom: '1.25rem' }}>
+                <label htmlFor="blog-search">Search articles</label>
+                <input
+                  id="blog-search"
+                  className="search-input"
+                  type="search"
+                  value={search}
+                  onChange={(e) => onSearch(e.target.value)}
+                />
+              </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-              <button
-                type="button"
-                className="filter-chip"
-                aria-pressed={selectedCategory === 'all'}
-                onClick={() => chooseCategory('all')}
-              >
-                All ({posts.length})
-              </button>
-              {categories.map((cat) => (
+              <div className="filter-row">
                 <button
-                  key={cat.name}
                   type="button"
                   className="filter-chip"
-                  aria-pressed={selectedCategory === cat.name}
-                  onClick={() => chooseCategory(cat.name)}
+                  aria-pressed={selectedCategory === 'all'}
+                  onClick={() => chooseCategory('all')}
                 >
-                  {cat.name} ({cat.count})
+                  All ({posts.length})
                 </button>
-              ))}
-            </div>
-
-            {filteredPosts.length === 0 ? (
-              <p className="lede">No articles found matching your search.</p>
-            ) : (
-              <div>
-                {filteredPosts.map((post) => (
-                  <PostCard key={post.slug} post={post} />
+                {categories.map((cat) => (
+                  <button
+                    key={cat.name}
+                    type="button"
+                    className="filter-chip"
+                    aria-pressed={selectedCategory === cat.name}
+                    onClick={() => chooseCategory(cat.name)}
+                  >
+                    {cat.name} ({cat.count})
+                  </button>
                 ))}
               </div>
-            )}
+            </section>
+
+            <section id="articles">
+              <h2>Articles</h2>
+              <p className="data" aria-live="polite">
+                {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'}
+              </p>
+              {filteredPosts.length === 0 ? (
+                <div className="alert">
+                  <p className="lede" style={{ margin: 0 }}>No articles found matching your search.</p>
+                  <p>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => {
+                        setSearch('')
+                        syncQuery('all', '')
+                      }}
+                    >
+                      Clear filters
+                    </button>
+                  </p>
+                </div>
+              ) : (
+                <div>
+                  {filteredPosts.map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                  ))}
+                </div>
+              )}
+            </section>
           </div>
-        </section>
+        </div>
       </main>
     </Layout>
   )

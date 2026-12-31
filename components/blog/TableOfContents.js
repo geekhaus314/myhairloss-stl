@@ -27,7 +27,7 @@ export default function TableOfContents({ headings }) {
 
   return (
     <nav className="sticky" style={{ position: 'sticky', top: '5.5rem' }} aria-label="On this page">
-      <h2 style={{ fontSize: '1rem', marginBottom: '0.75rem' }}>On This Page</h2>
+      <p className="scrollspy-label data">On This Page</p>
       <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {headings.map((heading) => (
           <li key={heading.id}>

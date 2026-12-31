@@ -2,7 +2,9 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
-import MediaSlot from '../components/MediaSlot'
+import Accordion from '../components/Accordion'
+import BrianPortrait from '../components/BrianPortrait'
+import ScrollSpy from '../components/ScrollSpy'
 
 const approach = [
   {
@@ -55,6 +57,13 @@ const values = [
   { title: 'Integrity', desc: 'Transparent communication, honest pricing, and genuine care for your satisfaction.' },
 ]
 
+const ABOUT_SECTIONS = [
+  { id: 'story', label: 'Story' },
+  { id: 'approach', label: 'Approach' },
+  { id: 'expertise', label: 'Expertise' },
+  { id: 'values', label: 'Values' },
+]
+
 export default function About() {
   return (
     <Layout>
@@ -74,7 +83,7 @@ export default function About() {
       <main>
         <section className="wrap split-hero">
           <div>
-            <p style={{ margin: '0 0 0.75rem', color: 'var(--color-pine)', fontWeight: 600 }}>
+            <p className="inspector-kicker">
               Three Generations of St. Louis Hair Care
             </p>
             <h1>A Lifetime of Hair Restoration Expertise</h1>
@@ -82,72 +91,52 @@ export default function About() {
               From House of Ivie in 1967 to today — a lifetime of family tradition.
             </p>
           </div>
-          <MediaSlot name="about-hero" />
+          <BrianPortrait priority />
         </section>
 
-        <section className="section" style={{ borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap">
-            <h2>Our Story</h2>
-            <div className="lede" style={{ maxWidth: '46rem' }}>
+        <div className="wrap page-shell">
+          <ScrollSpy items={ABOUT_SECTIONS} />
+          <div>
+            <section id="story" className="section" style={{ borderTop: '1px solid var(--color-line)' }}>
+              <h2>Our Story</h2>
+              <div className="lede">
+                <p>
+                  Hair restoration runs in the Ivie family. In 1967, Brian&apos;s parents Billie J. and Brenda Ivie opened <strong>House of Ivie</strong> in Hazelwood, MO — a family-owned business with a barber shop on one side and a hair replacement studio on the other. Brian grew up in that shop alongside his older brothers <strong>BJ</strong> (Billie J. Jr.) and <strong>Barry</strong>, learning the craft from the ground up.
+                </p>
+                <p>
+                  After Ivie&apos;s Hair Replacement, Brian opened his own shop carrying on the same dual-service tradition — barbering and hair replacement under one roof. He later moved the business to its current studio location, where he continues to build on the family legacy.
+                </p>
+                <p>
+                  Now operating as Brian Ivie Hair &amp; Extensions, every client receives individualized attention, custom solutions, and ongoing support. The philosophy is simple: hair restoration should be seamless, natural, and confidence-restoring — whether you&apos;re seeking custom hair systems, professional styling, or medical-grade wig fitting.
+                </p>
+              </div>
+            </section>
+
+            <section id="approach" className="section band-paper">
+              <h2 id="about-approach-heading">Our Approach</h2>
+              <Accordion items={approach} labelledBy="about-approach-heading" />
+            </section>
+
+            <section id="expertise" className="section">
+              <h2 id="about-expertise-heading">Our Expertise</h2>
+              <Accordion items={expertise} labelledBy="about-expertise-heading" />
+            </section>
+
+            <section id="values" className="section band-stone">
+              <h2 id="about-values-heading">Our Values</h2>
+              <Accordion items={values} labelledBy="about-values-heading" />
+            </section>
+
+            <section className="section">
               <p>
-                Hair restoration runs in the Ivie family. In 1967, Brian&apos;s parents Billie J. and Brenda Ivie opened <strong>House of Ivie</strong> in Hazelwood, MO — a family-owned business with a barber shop on one side and a hair replacement studio on the other. Brian grew up in that shop alongside his older brothers <strong>BJ</strong> (Billie J. Jr.) and <strong>Barry</strong>, learning the craft from the ground up.
+                <Link href="/blog" className="btn btn-ghost">Read Our Hair Loss Research</Link>
               </p>
-              <p>
-                After Ivie&apos;s Hair Replacement, Brian opened his own shop carrying on the same dual-service tradition — barbering and hair replacement under one roof. He later moved the business to its current studio location, where he continues to build on the family legacy.
-              </p>
-              <p>
-                Now operating as Brian Ivie Hair &amp; Extensions, every client receives individualized attention, custom solutions, and ongoing support. The philosophy is simple: hair restoration should be seamless, natural, and confidence-restoring — whether you&apos;re seeking custom hair systems, professional styling, or medical-grade wig fitting.
-              </p>
-            </div>
+              <h2>Experience the Difference</h2>
+              <p className="lede">Schedule your consultation with Brian Ivie Hair &amp; Extensions today.</p>
+              <Link href="/contact" className="btn btn-primary">Book Consultation</Link>
+            </section>
           </div>
-        </section>
-
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap">
-            <h2>Our Approach</h2>
-            {approach.map((item) => (
-              <article key={item.title} style={{ padding: '1.5rem 0', borderTop: '1px solid var(--color-line)' }}>
-                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
-                <p className="lede" style={{ marginBottom: 0 }}>{item.desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="wrap">
-            <h2>Our Expertise</h2>
-            {expertise.map((item) => (
-              <article key={item.title} style={{ padding: '1.25rem 0', borderTop: '1px solid var(--color-line)' }}>
-                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
-                <p className="lede" style={{ marginBottom: 0 }}>{item.desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap">
-            <h2>Our Values</h2>
-            {values.map((item) => (
-              <article key={item.title} style={{ padding: '1.25rem 0', borderTop: '1px solid var(--color-line)' }}>
-                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
-                <p className="lede" style={{ marginBottom: 0 }}>{item.desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="wrap">
-            <p>
-              <Link href="/blog" className="btn btn-ghost">Read Our Hair Loss Research</Link>
-            </p>
-            <h2>Experience the Difference</h2>
-            <p className="lede">Schedule your consultation with Brian Ivie Hair &amp; Extensions today.</p>
-            <Link href="/contact" className="btn btn-primary">Book Consultation</Link>
-          </div>
-        </section>
+        </div>
       </main>
     </Layout>
   )

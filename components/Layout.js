@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import {
@@ -10,9 +10,13 @@ import {
   SITE_PHONE_TEL,
 } from '../lib/site'
 
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export default function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const router = useRouter()
+  const toggleRef = useRef(null)
+  const drawerRef = useRef(null)
 
   useEffect(() => {
     const close = () => setMenuOpen(false)
@@ -22,11 +26,40 @@ export default function Layout({ children }) {
 
   useEffect(() => {
     if (!menuOpen) return undefined
+
+    const drawer = drawerRef.current
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const focusables = () => Array.from(drawer?.querySelectorAll(FOCUSABLE) || [])
+    const first = focusables()[0]
+    first?.focus()
+
     const onKey = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const nodes = focusables()
+      if (nodes.length === 0) return
+      const firstNode = nodes[0]
+      const lastNode = nodes[nodes.length - 1]
+      if (event.shiftKey && document.activeElement === firstNode) {
+        event.preventDefault()
+        lastNode.focus()
+      } else if (!event.shiftKey && document.activeElement === lastNode) {
+        event.preventDefault()
+        firstNode.focus()
+      }
     }
+
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previousOverflow
+    }
   }, [menuOpen])
 
   return (
@@ -55,6 +88,7 @@ export default function Layout({ children }) {
           </nav>
 
           <button
+            ref={toggleRef}
             type="button"
             className="nav-toggle"
             aria-expanded={menuOpen}
@@ -71,18 +105,39 @@ export default function Layout({ children }) {
             </svg>
           </button>
         </div>
+      </header>
 
-        {menuOpen && (
-          <nav id="mobile-nav" className="wrap mobile-nav" aria-label="Mobile">
+      {menuOpen && (
+        <div className="drawer-root">
+          <button
+            type="button"
+            className="drawer-backdrop"
+            aria-label="Close menu"
+            onClick={() => {
+              setMenuOpen(false)
+              toggleRef.current?.focus()
+            }}
+          />
+          <nav
+            ref={drawerRef}
+            id="mobile-nav"
+            className="mobile-nav"
+            aria-label="Mobile"
+          >
+            <p className="drawer-kicker data">Studio menu</p>
             <Link href="/">Home</Link>
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href}>{link.label}</Link>
             ))}
             <Link href="/contact">Contact</Link>
+            <Link href="/physicians">Physicians</Link>
             <Link href="/book" className="btn btn-primary">Book Session</Link>
+            <p className="drawer-meta data">
+              <a href={`tel:${SITE_PHONE_TEL}`}>{SITE_PHONE_DISPLAY}</a>
+            </p>
           </nav>
-        )}
-      </header>
+        </div>
+      )}
 
       <div id="main">{children}</div>
 
@@ -103,7 +158,7 @@ export default function Layout({ children }) {
           </div>
           <div>
             <p className="footer-kicker">Private Studio</p>
-            <p>
+            <p className="data footer-data">
               {SITE_ADDRESS_LINE_1}<br />
               {SITE_ADDRESS_LINE_2}<br />
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a><br />
@@ -112,7 +167,7 @@ export default function Layout({ children }) {
           </div>
         </div>
         <div className="wrap footer-meta">
-          <p>&copy; {new Date().getFullYear()} Personal Image Solution. All rights reserved.</p>
+          <p className="data">&copy; {new Date().getFullYear()} Personal Image Solution. All rights reserved.</p>
         </div>
       </footer>
     </>
