@@ -1,7 +1,8 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
+import MediaSlot from '../components/MediaSlot'
 
 const protocol = [
   { step: '01', title: 'Consultation', desc: 'We assess your hair density and determine if you are a candidate for laser therapy.' },
@@ -20,11 +21,9 @@ export default function LaserTherapy() {
         <meta property="og:title" content="Laser Hair Therapy | Brian Ivie Hair & Extensions" />
         <meta property="og:description" content="Clinical-grade LLLT for hair growth stimulation and follicle revitalization in St. Louis." />
         <meta property="og:url" content={`${SITE_URL}/laser-therapy`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Laser Hair Therapy | Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Clinical-grade LLLT for hair growth stimulation and follicle revitalization." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
       <main>
@@ -35,14 +34,7 @@ export default function LaserTherapy() {
               The non-invasive gold standard for hair density and follicle revitalization.
             </p>
           </div>
-          <figure className="hero-photo">
-            <img
-              src="/images/laser-therapy.jpg"
-              alt="iRestore laser therapy helmet"
-              width={1500}
-              height={1500}
-            />
-          </figure>
+          <MediaSlot name="laser-therapy-hero" />
         </section>
 
         <section className="section" style={{ borderTop: '1px solid var(--color-line)' }}>

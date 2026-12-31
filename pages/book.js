@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import { useState } from 'react'
-import { SITE_URL, DEFAULT_OG_IMAGE } from '../lib/seo'
+import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
 import {
   SITE_ADDRESS_LINE_1,
@@ -117,11 +117,9 @@ export default function Book() {
         <meta property="og:title" content="Book a Consultation | Brian Ivie Hair & Extensions" />
         <meta property="og:description" content="Book an in-person or virtual consultation. Hair loss assessment and personalized solutions." />
         <meta property="og:url" content={`${SITE_URL}/book`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Book a Consultation | Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Book an in-person or virtual consultation. Hair loss assessment and personalized solutions." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
       </Head>
 
       <main>

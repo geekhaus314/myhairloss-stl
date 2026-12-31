@@ -16,7 +16,6 @@ import {
   generateArticleSchema,
   generateBreadcrumbSchema,
   SITE_URL,
-  DEFAULT_OG_IMAGE,
 } from '../../lib/seo'
 
 export async function getStaticPaths() {
@@ -77,7 +76,6 @@ export default function BlogPost({ post, htmlContent, headings, relatedPosts }) 
         <meta property="og:description" content={post.description} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={fullUrl} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta property="og:site_name" content="Brian Ivie Hair & Extensions" />
         <meta property="article:published_time" content={post.date} />
         <meta property="article:modified_time" content={post.dateModified || post.date} />
@@ -85,7 +83,6 @@ export default function BlogPost({ post, htmlContent, headings, relatedPosts }) 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.description} />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
         {post.tags && post.tags.map((tag) => (
           <meta key={tag} property="article:tag" content={tag} />
         ))}

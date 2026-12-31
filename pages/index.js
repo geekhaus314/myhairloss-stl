@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import Layout from '../components/Layout'
+import MediaSlot from '../components/MediaSlot'
 import { generateLocalBusinessSchema, SITE_URL } from '../lib/seo'
 import {
   SERVICES,
@@ -35,17 +36,10 @@ export default function Home() {
               <Link href="/services" className="btn btn-secondary">Explore Services</Link>
             </div>
           </div>
-          <figure className="hero-photo">
-            <img
-              src="/images/about-brian.jpg"
-              alt="Brian Ivie"
-              width={1254}
-              height={1254}
-            />
-          </figure>
+          <MediaSlot name="home-hero" />
         </section>
 
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
+        <section className="section band-paper" style={{ borderTop: '1px solid var(--rule)' }}>
           <div className="wrap">
             <h2>Private &amp; Confidential.</h2>
             <p className="lede" style={{ maxWidth: '42rem' }}>
@@ -66,18 +60,11 @@ export default function Home() {
             <p className="lede" style={{ maxWidth: '40rem' }}>
               Comprehensive restoration solutions tailored for the modern professional. From custom systems to clinical technology.
             </p>
-            {SERVICES.map((service, index) => (
-              <article key={service.id} className={`service-row${index % 2 === 1 ? ' reverse' : ''}`}>
-                <div className="service-media">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width={service.imageWidth}
-                    height={service.imageHeight}
-                  />
-                </div>
+            {SERVICES.map((service) => (
+              <article key={service.id} className="service-row">
+                <MediaSlot name={`home-service-${service.id}`} />
                 <div>
-                  <p style={{ margin: '0 0 0.5rem', color: 'var(--color-pine)', fontWeight: 600 }}>{service.subtitle}</p>
+                  <p style={{ margin: '0 0 0.5rem', color: 'var(--accent-pine)', fontWeight: 600 }}>{service.subtitle}</p>
                   <h3 style={{ marginTop: 0 }}>{service.title}</h3>
                   <p className="lede">{service.desc}</p>
                   <Link href={`/services#${service.id}`} className="btn btn-ghost">Explore Services</Link>

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import Layout from '../../components/Layout'
 import PostCard from '../../components/blog/PostCard'
 import { getAllPosts, getAllCategories } from '../../lib/posts'
-import { generateWebsiteSchema, SITE_URL, SITE_DESCRIPTION, DEFAULT_OG_IMAGE } from '../../lib/seo'
+import { generateWebsiteSchema, SITE_URL, SITE_DESCRIPTION } from '../../lib/seo'
 
 export async function getStaticProps() {
   const posts = getAllPosts()
@@ -48,11 +48,9 @@ export default function BlogIndex({ posts, categories }) {
         <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/blog`} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Hair Loss Blog | Brian Ivie Hair & Extensions" />
         <meta name="twitter:description" content="Evidence-based hair loss education and treatment guides." />
-        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
         <link rel="canonical" href={`${SITE_URL}/blog`} />
         <script
           type="application/ld+json"
