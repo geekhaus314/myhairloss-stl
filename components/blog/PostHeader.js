@@ -25,7 +25,7 @@ export default function PostHeader({ post }) {
         )}
       </div>
 
-      <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)', marginBottom: '1rem' }}>{post.title}</h1>
+      <h1 style={{ marginBottom: '1rem', maxWidth: '18ch' }}>{post.title}</h1>
       <p className="lede">{post.description}</p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', paddingBottom: '1.25rem', borderBottom: '1px solid var(--color-line)' }}>

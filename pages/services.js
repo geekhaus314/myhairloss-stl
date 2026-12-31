@@ -3,7 +3,14 @@ import Link from 'next/link'
 import { SITE_URL } from '../lib/seo'
 import { SERVICES } from '../lib/site'
 import Layout from '../components/Layout'
-import MediaSlot from '../components/MediaSlot'
+import ScrollSpy from '../components/ScrollSpy'
+import ServiceInspector from '../components/ServiceInspector'
+
+const SERVICE_SECTIONS = [
+  { id: 'inspector', label: 'Services' },
+  { id: 'details', label: 'Details' },
+  { id: 'repairs', label: 'Repairs' },
+]
 
 export default function Services() {
   return (
@@ -31,33 +38,41 @@ export default function Services() {
           </div>
         </section>
 
-        <section className="section-tight">
-          <div className="wrap">
-            {SERVICES.map((service) => (
-              <article key={service.id} id={service.id} className="service-row">
-                <MediaSlot name={`services-${service.id}`} />
-                <div>
-                  <p style={{ margin: '0 0 0.5rem', color: 'var(--color-pine)', fontWeight: 600 }}>{service.subtitle}</p>
-                  <h2 style={{ marginTop: 0 }}>{service.title}</h2>
-                  <p className="lede">{service.desc}</p>
-                  <ul className="feature-list">
-                    {service.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                  <Link href="/book" className="btn btn-primary">Book Consultation</Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <div className="wrap page-shell section-tight">
+          <ScrollSpy items={SERVICE_SECTIONS} />
+          <div>
+            <section id="inspector">
+              <h2 id="services-inspector-heading">Our Services</h2>
+              <ServiceInspector services={SERVICES} headingId="services-inspector-heading" />
+            </section>
 
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
+            <section id="details" className="section">
+              {SERVICES.map((service) => (
+                <article key={service.id} id={service.id} className="service-row">
+                  <div>
+                    <p className="inspector-kicker">{service.subtitle}</p>
+                    <h2 style={{ marginTop: 0 }}>{service.title}</h2>
+                    <p className="lede">{service.desc}</p>
+                    <ul className="feature-list">
+                      {service.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                    <Link href="/book" className="btn btn-primary">Book Consultation</Link>
+                  </div>
+                </article>
+              ))}
+            </section>
+          </div>
+        </div>
+
+        <section id="repairs" className="section band-stone" style={{ borderTop: '1px solid var(--color-line)' }}>
           <div className="wrap-narrow">
             <h2>Need a Custom Repair?</h2>
             <p className="lede">
               We offer expert hair ventilation and system repairs at $50/hour. Restore your system to its original glory.
             </p>
+            <p className="price">$50/hour</p>
             <Link href="/book" className="btn btn-secondary">Inquire About Repairs</Link>
           </div>
         </section>

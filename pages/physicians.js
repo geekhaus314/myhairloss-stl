@@ -2,6 +2,8 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
+import Accordion from '../components/Accordion'
+import ScrollSpy from '../components/ScrollSpy'
 
 const benefits = [
   'Comprehensive patient care',
@@ -40,6 +42,13 @@ const reasons = [
   { title: 'St. Louis Based', desc: 'Local partner serving your community.' },
 ]
 
+const PHYSICIAN_SECTIONS = [
+  { id: 'challenge', label: 'Challenge' },
+  { id: 'solution', label: 'Solution' },
+  { id: 'models', label: 'Models' },
+  { id: 'why', label: 'Why partner' },
+]
+
 export default function Physicians() {
   return (
     <Layout>
@@ -66,74 +75,54 @@ export default function Physicians() {
           </div>
         </section>
 
-        <section className="section-tight">
-          <div className="wrap-narrow">
-            <h2>The Challenge</h2>
-            <p className="lede">
-              Hair loss patients seeking medical treatment face a critical gap. While finasteride, minoxidil, microneedling, and other clinical treatments address the underlying biology, they often take months to show results. Patients become frustrated waiting and seek alternative solutions independently.
-            </p>
-            <p className="lede">
-              <strong>The Result:</strong> Patients find low-quality providers, lose confidence in your treatment plan, and you lose touch with them during a critical period.
-            </p>
-          </div>
-        </section>
+        <div className="wrap page-shell section-tight">
+          <ScrollSpy items={PHYSICIAN_SECTIONS} />
+          <div>
+            <section id="challenge">
+              <h2>The Challenge</h2>
+              <p className="lede">
+                Hair loss patients seeking medical treatment face a critical gap. While finasteride, minoxidil, microneedling, and other clinical treatments address the underlying biology, they often take months to show results. Patients become frustrated waiting and seek alternative solutions independently.
+              </p>
+              <p className="lede">
+                <strong>The Result:</strong> Patients find low-quality providers, lose confidence in your treatment plan, and you lose touch with them during a critical period.
+              </p>
+            </section>
 
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap">
-            <h2>The Solution</h2>
-            <p className="lede">
-              <strong>Brian Ivie Hair &amp; Extensions</strong> bridges this gap by offering custom hair systems, professional styling, and medical-grade wig fitting. By partnering with us, you can refer patients to a trusted specialist who complements—not competes with—your medical treatment.
-            </p>
-            <p className="lede">
-              Your patients receive immediate confidence restoration while medical treatments work. They stay engaged, satisfied, and loyal. And they return to you with better outcomes.
-            </p>
-            <h3>Partnership Benefits</h3>
-            <ul className="feature-list">
-              {benefits.map((benefit) => (
-                <li key={benefit}>{benefit}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
+            <section id="solution" className="section band-paper">
+              <h2>The Solution</h2>
+              <p className="lede">
+                <strong>Brian Ivie Hair &amp; Extensions</strong> bridges this gap by offering custom hair systems, professional styling, and medical-grade wig fitting. By partnering with us, you can refer patients to a trusted specialist who complements—not competes with—your medical treatment.
+              </p>
+              <p className="lede">
+                Your patients receive immediate confidence restoration while medical treatments work. They stay engaged, satisfied, and loyal. And they return to you with better outcomes.
+              </p>
+              <h3>Partnership Benefits</h3>
+              <ul className="feature-list">
+                {benefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+            </section>
 
-        <section className="section">
-          <div className="wrap">
-            <h2>Partnership Models</h2>
-            {models.map((model) => (
-              <article key={model.title} style={{ padding: '1.5rem 0', borderTop: '1px solid var(--color-line)' }}>
-                <h3 style={{ marginTop: 0 }}>{model.title}</h3>
-                <p className="lede">{model.desc}</p>
-                <ul className="feature-list">
-                  {model.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+            <section id="models" className="section">
+              <h2 id="physician-models-heading">Partnership Models</h2>
+              <Accordion items={models} labelledBy="physician-models-heading" />
+            </section>
 
-        <section className="section" style={{ background: 'var(--color-paper-raised)', borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap">
-            <h2>Why Partner with Brian Ivie Hair &amp; Extensions</h2>
-            {reasons.map((item) => (
-              <article key={item.title} style={{ padding: '1.15rem 0', borderTop: '1px solid var(--color-line)' }}>
-                <h3 style={{ marginTop: 0 }}>{item.title}</h3>
-                <p className="lede" style={{ marginBottom: 0 }}>{item.desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+            <section id="why" className="section band-stone">
+              <h2 id="physician-why-heading">Why Partner with Brian Ivie Hair &amp; Extensions</h2>
+              <Accordion items={reasons} labelledBy="physician-why-heading" />
+            </section>
 
-        <section className="section">
-          <div className="wrap-narrow">
-            <h2>Ready to Expand Your Treatment Offerings?</h2>
-            <p className="lede">
-              Let&apos;s discuss how a partnership with Brian Ivie Hair &amp; Extensions can benefit your practice and patients.
-            </p>
-            <Link href="/contact" className="btn btn-primary">Schedule Consultation</Link>
+            <section className="section">
+              <h2>Ready to Expand Your Treatment Offerings?</h2>
+              <p className="lede">
+                Let&apos;s discuss how a partnership with Brian Ivie Hair &amp; Extensions can benefit your practice and patients.
+              </p>
+              <Link href="/contact" className="btn btn-primary">Schedule Consultation</Link>
+            </section>
           </div>
-        </section>
+        </div>
       </main>
     </Layout>
   )
