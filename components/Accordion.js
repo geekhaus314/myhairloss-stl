@@ -22,7 +22,6 @@ export default function Accordion({ items, labelledBy }) {
                 aria-controls={panelId}
                 onClick={() => setOpenId(open ? '' : id)}
               >
-                <span className="data">{String(index + 1).padStart(2, '0')}</span>
                 <span>{item.title}</span>
               </button>
             </h3>

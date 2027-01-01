@@ -34,7 +34,7 @@ const models = [
 ]
 
 const reasons = [
-  { title: '15+ Years Experience', desc: 'Expert in hair replacement, restoration, and custom solutions.' },
+  { title: 'Hair replacement and fitting', desc: 'Custom systems, laser sessions, and styling in a private suite.' },
   { title: '100% Custom Solutions', desc: 'Every unit individually molded and perfected for each patient.' },
   { title: 'Medical-Grade Quality', desc: 'Professional standards, HIPAA compliance, and clinical expertise.' },
   { title: 'Patient-Focused', desc: 'Compassionate care with focus on patient satisfaction and outcomes.' },

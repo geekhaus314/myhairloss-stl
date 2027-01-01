@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import {
+  BRAND_NAME,
+  LEGAL_NAME,
   NAV_LINKS,
+  SERVICE_LANDING_PAGES,
   SITE_ADDRESS_LINE_1,
   SITE_ADDRESS_LINE_2,
   SITE_EMAIL,
@@ -32,8 +35,7 @@ export default function Layout({ children }) {
     document.body.style.overflow = 'hidden'
 
     const focusables = () => Array.from(drawer?.querySelectorAll(FOCUSABLE) || [])
-    const first = focusables()[0]
-    first?.focus()
+    focusables()[0]?.focus()
 
     const onKey = (event) => {
       if (event.key === 'Escape') {
@@ -69,8 +71,8 @@ export default function Layout({ children }) {
       <header className="site-header">
         <div className="wrap site-header-inner">
           <Link href="/" className="brand">
-            <span className="brand-kicker">Brian Ivie Hair &amp; Extensions</span>
-            <span className="brand-name">Private hair restoration in St. Louis</span>
+            <span className="brand-name">{BRAND_NAME}</span>
+            <span className="brand-place">Private suite, Saint Louis Galleria</span>
           </Link>
 
           <nav className="nav-desktop" aria-label="Primary">
@@ -84,26 +86,30 @@ export default function Layout({ children }) {
                 {link.label}
               </Link>
             ))}
-            <Link href="/book" className="btn btn-primary">Book Session</Link>
+            <a href={`tel:${SITE_PHONE_TEL}`} className="nav-call">{SITE_PHONE_DISPLAY}</a>
+            <Link href="/book" className="btn btn-primary">Book a private consultation</Link>
           </nav>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className="nav-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.75" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.75" />
-              )}
-            </svg>
-          </button>
+          <div className="header-mobile-actions">
+            <a href={`tel:${SITE_PHONE_TEL}`} className="nav-call">{SITE_PHONE_DISPLAY}</a>
+            <button
+              ref={toggleRef}
+              type="button"
+              className="nav-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.75" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.75" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -118,23 +124,15 @@ export default function Layout({ children }) {
               toggleRef.current?.focus()
             }}
           />
-          <nav
-            ref={drawerRef}
-            id="mobile-nav"
-            className="mobile-nav"
-            aria-label="Mobile"
-          >
-            <p className="drawer-kicker data">Studio menu</p>
+          <nav ref={drawerRef} id="mobile-nav" className="mobile-nav" aria-label="Mobile">
             <Link href="/">Home</Link>
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href}>{link.label}</Link>
             ))}
             <Link href="/contact">Contact</Link>
             <Link href="/physicians">Physicians</Link>
-            <Link href="/book" className="btn btn-primary">Book Session</Link>
-            <p className="drawer-meta data">
-              <a href={`tel:${SITE_PHONE_TEL}`}>{SITE_PHONE_DISPLAY}</a>
-            </p>
+            <Link href="/book" className="btn btn-primary">Book a private consultation</Link>
+            <a href={`tel:${SITE_PHONE_TEL}`}>Call {SITE_PHONE_DISPLAY}</a>
           </nav>
         </div>
       )}
@@ -144,21 +142,21 @@ export default function Layout({ children }) {
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div>
-            <p className="footer-brand">Brian Ivie Hair &amp; Extensions</p>
-            <p className="footer-copy">
-              Executive hair restoration and extension services in St. Louis. Providing custom solutions and clinical technology for professional results.
-            </p>
+            <p className="footer-brand">{BRAND_NAME}</p>
+            <p>Hair systems, extensions, and laser therapy in a private suite at the Saint Louis Galleria.</p>
             <div className="footer-links">
-              <Link href="/book">Book Session</Link>
+              <Link href="/book">Book a private consultation</Link>
               <Link href="/shop">Shop</Link>
               <Link href="/blog">Blog</Link>
               <Link href="/contact">Contact</Link>
-              <Link href="/physicians">Physicians</Link>
+              {SERVICE_LANDING_PAGES.map((page) => (
+                <Link key={page.href} href={page.href}>{page.label}</Link>
+              ))}
             </div>
           </div>
           <div>
-            <p className="footer-kicker">Private Studio</p>
-            <p className="data footer-data">
+            <p className="footer-label">Studio</p>
+            <p>
               {SITE_ADDRESS_LINE_1}<br />
               {SITE_ADDRESS_LINE_2}<br />
               <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a><br />
@@ -167,7 +165,7 @@ export default function Layout({ children }) {
           </div>
         </div>
         <div className="wrap footer-meta">
-          <p className="data">&copy; {new Date().getFullYear()} Personal Image Solution. All rights reserved.</p>
+          <p>{LEGAL_NAME} doing business as myhairloss.com. {new Date().getFullYear()}.</p>
         </div>
       </footer>
     </>

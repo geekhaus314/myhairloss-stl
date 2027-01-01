@@ -1,10 +1,12 @@
 import Head from 'next/head'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
 import Honeypot from '../components/Honeypot'
 import ScrollSpy from '../components/ScrollSpy'
 import { isBlank, isEmail, isHoneypotFilled } from '../lib/validate'
+import { BOOKING_SERVICES } from '../lib/site'
 import {
   SITE_ADDRESS_LINE_1,
   SITE_ADDRESS_LINE_2,
@@ -32,16 +34,7 @@ const consultationTypes = [
   },
 ]
 
-const services = [
-  'Restoration Consultation (New Client)',
-  'Hair System Fitting',
-  'Hair System Maintenance',
-  'Hair Extensions',
-  'Laser Hair Therapy',
-  'Cut & Style',
-  'Repair & Ventilation',
-  'General Inquiry',
-]
+const services = BOOKING_SERVICES
 
 const timeSlots = [
   '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
@@ -78,8 +71,16 @@ function validateBooking(formData) {
 }
 
 export default function Book() {
+  const router = useRouter()
   const [consultationType, setConsultationType] = useState('in-person')
   const [formData, setFormData] = useState(emptyForm)
+
+  useEffect(() => {
+    const requested = typeof router.query.service === 'string' ? router.query.service : ''
+    if (BOOKING_SERVICES.includes(requested)) {
+      setFormData((current) => ({ ...current, service: requested }))
+    }
+  }, [router.query.service])
   /** @type {[Record<string, string>, Function]} */
   const [fieldErrors, setFieldErrors] = useState(/** @type {Record<string, string>} */ ({}))
   const [status, setStatus] = useState(null)
@@ -173,9 +174,9 @@ export default function Book() {
       <main>
         <section className="page-intro">
           <div className="wrap">
-            <h1>Book Your Session.</h1>
+            <h1>Book a private consultation.</h1>
             <p>
-              Every consultation is private and personalized. Choose in-person at our private studio or virtual from anywhere.
+              Choose an in-person visit at the suite or a virtual visit by Zoom or phone.
             </p>
           </div>
         </section>
@@ -196,7 +197,7 @@ export default function Book() {
                   >
                     <h3 style={{ marginTop: 0 }}>{type.title}</h3>
                     <p className="data" style={{ margin: '0 0 0.75rem' }}>
-                      {type.duration} · {type.location}
+                      {type.duration}, {type.location}
                     </p>
                     <p className="lede" style={{ marginBottom: '0.75rem' }}>{type.desc}</p>
                     <p style={{ margin: 0, fontWeight: 600 }}>Best for: {type.bestFor}</p>

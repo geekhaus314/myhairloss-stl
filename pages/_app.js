@@ -1,39 +1,34 @@
 import Script from 'next/script'
 import Head from 'next/head'
-import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import '../styles/globals.css'
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-fraunces',
-  display: 'swap',
+const bodoni = localFont({
+  src: '../fonts/bodoni-moda-latin.woff2',
+  weight: '400 900',
+  variable: '--font-bodoni',
+  display: 'optional',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const ibmPlex = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-ibm-plex',
-  display: 'swap',
-})
-
-const ibmMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-ibm-mono',
-  display: 'swap',
+const schibsted = localFont({
+  src: '../fonts/schibsted-grotesk-latin.woff2',
+  weight: '400 900',
+  variable: '--font-schibsted',
+  display: 'optional',
+  adjustFontFallback: 'Arial',
 })
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
 export default function App({ Component, pageProps }) {
   return (
-    <div className={`${fraunces.variable} ${ibmPlex.variable} ${ibmMono.variable}`}>
+    <div className={`${bodoni.variable} ${schibsted.variable}`}>
       <Head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#1c5c4e" />
+        <meta name="theme-color" content="#7A1F2B" />
         <meta name="robots" content="index, follow" />
       </Head>
 

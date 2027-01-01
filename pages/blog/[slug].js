@@ -59,11 +59,37 @@ export async function getStaticProps({ params }) {
       htmlContent: processedContent.toString(),
       headings,
       relatedPosts,
+      relatedService: relatedServiceFor(params.slug, post.category, post.tags),
     },
   }
 }
 
-export default function BlogPost({ post, htmlContent, headings, relatedPosts }) {
+function relatedServiceFor(slug, category, tags) {
+  const haystack = `${slug} ${category || ''} ${(tags || []).join(' ')}`.toLowerCase()
+  if (haystack.includes('laser') || haystack.includes('lllt')) {
+    return { href: '/laser-hair-therapy-st-louis', label: 'Laser hair therapy in St. Louis' }
+  }
+  if (haystack.includes('extension')) {
+    return { href: '/hair-extensions-st-louis-galleria', label: 'Hair extensions at the Galleria' }
+  }
+  if (
+    haystack.includes('women') ||
+    haystack.includes('wig') ||
+    haystack.includes('topper') ||
+    haystack.includes('female') ||
+    haystack.includes('menopause') ||
+    haystack.includes('pcos') ||
+    haystack.includes('postpartum')
+  ) {
+    return { href: '/womens-hair-replacement-st-louis', label: 'Women\'s hair replacement in St. Louis' }
+  }
+  if (haystack.includes('system') || haystack.includes('male') || haystack.includes('men')) {
+    return { href: '/mens-hair-systems-st-louis', label: 'Men\'s hair systems in St. Louis' }
+  }
+  return { href: '/services', label: 'Hair services in St. Louis' }
+}
+
+export default function BlogPost({ post, htmlContent, headings, relatedPosts, relatedService }) {
   const fullUrl = `${SITE_URL}/blog/${post.slug}`
 
   return (
@@ -111,6 +137,15 @@ export default function BlogPost({ post, htmlContent, headings, relatedPosts }) 
             <div className="blog-content" dangerouslySetInnerHTML={{ __html: htmlContent }} />
             {post.sources && <SourceList sources={post.sources} />}
             <MedicalDisclaimer />
+            <aside className="related-service">
+              <h2>Related service</h2>
+              <p>
+                <a href={relatedService.href}>{relatedService.label}</a>
+              </p>
+              <p>
+                <a href="/book">Book a private consultation</a>
+              </p>
+            </aside>
           </article>
           <aside>
             <TableOfContents headings={headings} />

@@ -13,7 +13,7 @@ const SHOP_FILTERS = [
   { id: 'all', label: 'All' },
   { id: 'services', label: 'Professional Services' },
   { id: 'systems', label: 'Premade Hair Systems' },
-  { id: 'wigs', label: "Women's Premium Wigs" },
+  { id: 'wigs', label: "Women's wigs" },
   { id: 'products', label: 'Hair Care Products' },
 ]
 
@@ -34,7 +34,7 @@ function ProductCard({ item, actionLabel, onAction, loading }) {
       {item.subtitle && <p style={{ margin: 0, color: 'var(--color-muted)' }}>{item.subtitle}</p>}
       {(item.brand || item.sku) && (
         <p className="data" style={{ margin: 0, fontSize: '0.875rem', color: 'var(--color-muted)' }}>
-          {[item.brand, item.sku].filter(Boolean).join(' · ')}
+          {[item.brand, item.sku].filter(Boolean).join(', ')}
         </p>
       )}
       <p style={{ margin: 0, color: 'var(--color-ink-soft)' }}>{item.description}</p>
@@ -279,7 +279,7 @@ export default function Shop() {
               <section id="systems" className="section band-paper">
                 <h2>Premade Hair Systems</h2>
                 <p className="lede">
-                  Stock hair systems available for immediate order. Premium 100% human hair,
+                  Stock hair systems available for immediate order. 100% human hair,
                   pre-sized and ready to be customized to your exact needs.
                 </p>
                 <div className="product-grid">
@@ -298,9 +298,9 @@ export default function Shop() {
 
             {show('wigs') && (
               <section id="wigs" className="section">
-                <h2>Women&apos;s Premium Wigs</h2>
-                <p className="lede">
-                  Premium human hair wigs for women experiencing thinning, traction alopecia, breakage,
+              <h2>Women&apos;s wigs</h2>
+            <p className="lede">
+              Human hair wigs for women experiencing thinning, traction alopecia, breakage,
                   or simply wanting a versatile new look. Expertly sourced and ready to wear.
                 </p>
                 <div className="product-grid">

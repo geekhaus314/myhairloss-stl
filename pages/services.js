@@ -1,79 +1,80 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL } from '../lib/seo'
-import { SERVICES } from '../lib/site'
 import Layout from '../components/Layout'
-import ScrollSpy from '../components/ScrollSpy'
-import ServiceInspector from '../components/ServiceInspector'
-
-const SERVICE_SECTIONS = [
-  { id: 'inspector', label: 'Services' },
-  { id: 'details', label: 'Details' },
-  { id: 'repairs', label: 'Repairs' },
-]
+import AnswerList from '../components/AnswerList'
+import { SITE_URL } from '../lib/seo'
+import { SERVICE_LANDING_PAGES, SERVICES, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../lib/site'
 
 export default function Services() {
   return (
     <Layout>
       <Head>
-        <title>Hair Restoration Services | Brian Ivie Hair &amp; Extensions — St. Louis</title>
-        <meta name="description" content="Custom hair systems, laser therapy, extensions, and transplant consultations. St. Louis's premier hair restoration services by Brian Ivie." />
+        <title>Hair Services in St. Louis | Brian Ivie Hair and Extensions</title>
+        <meta name="description" content="Hair systems, laser therapy, extensions, and transplant consultations with Brian Ivie at the Saint Louis Galleria." />
         <link rel="canonical" href={`${SITE_URL}/services`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Hair Restoration Services | Brian Ivie Hair & Extensions" />
-        <meta property="og:description" content="Custom hair systems, laser therapy, extensions, and transplant consultations in St. Louis." />
-        <meta property="og:url" content={`${SITE_URL}/services`} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Hair Restoration Services | Brian Ivie Hair & Extensions" />
-        <meta name="twitter:description" content="Custom hair systems, laser therapy, extensions, and transplant consultations in St. Louis." />
       </Head>
-
       <main>
         <section className="page-intro">
           <div className="wrap">
-            <h1>Our Services</h1>
-            <p>
-              Comprehensive restoration solutions tailored for the modern professional. From custom systems to clinical technology.
-            </p>
+            <h1>What I fit, and what the visit covers.</h1>
+            <p>Hair systems, laser sessions, extensions, and transplant referrals. Each one starts with a private consultation.</p>
           </div>
         </section>
 
-        <div className="wrap page-shell section-tight">
-          <ScrollSpy items={SERVICE_SECTIONS} />
-          <div>
-            <section id="inspector">
-              <h2 id="services-inspector-heading">Our Services</h2>
-              <ServiceInspector services={SERVICES} headingId="services-inspector-heading" />
-            </section>
-
-            <section id="details" className="section">
-              {SERVICES.map((service) => (
-                <article key={service.id} id={service.id} className="service-row">
-                  <div>
-                    <p className="inspector-kicker">{service.subtitle}</p>
-                    <h2 style={{ marginTop: 0 }}>{service.title}</h2>
-                    <p className="lede">{service.desc}</p>
-                    <ul className="feature-list">
-                      {service.features.map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                    <Link href="/book" className="btn btn-primary">Book Consultation</Link>
-                  </div>
-                </article>
-              ))}
-            </section>
+        <section className="band">
+          <div className="wrap">
+            {SERVICES.map((service) => (
+              <article key={service.id} id={service.id} className="service-block">
+                <h2>{service.title}</h2>
+                <p className="lede">{service.desc}</p>
+                <ul className="feature-list">
+                  {service.features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                <div className="hero-actions">
+                  <Link href={`/book?service=${encodeURIComponent(service.bookService)}`} className="btn btn-primary">
+                    Book a private consultation
+                  </Link>
+                  <Link href={service.href} className="btn btn-ghost">Read more</Link>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
+        </section>
 
-        <section id="repairs" className="section band-stone" style={{ borderTop: '1px solid var(--color-line)' }}>
-          <div className="wrap-narrow">
-            <h2>Need a Custom Repair?</h2>
-            <p className="lede">
-              We offer expert hair ventilation and system repairs at $50/hour. Restore your system to its original glory.
-            </p>
-            <p className="price">$50/hour</p>
-            <Link href="/book" className="btn btn-secondary">Inquire About Repairs</Link>
+        <section className="band band-panel">
+          <div className="wrap">
+            <h2>Local pages for each service</h2>
+            <ul>
+              {SERVICE_LANDING_PAGES.map((page) => (
+                <li key={page.href}>
+                  <Link href={page.href}>{page.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="band">
+          <div className="wrap">
+            <h2>Repairs and ventilation are $50 an hour.</h2>
+            <p className="lede">Bring the system in. I will look at the base, the hair, and what can be repaired.</p>
+            <AnswerList
+              items={[
+                {
+                  id: 'repair',
+                  question: 'Do I need an appointment for a repair?',
+                  answer: 'Yes. The suite is by appointment. Call or book, and say the visit is for a repair.',
+                },
+                {
+                  id: 'call',
+                  question: 'Can I ask about a repair by phone?',
+                  answer: `Yes. Call ${SITE_PHONE_DISPLAY}.`,
+                },
+              ]}
+            />
+            <a href={`tel:${SITE_PHONE_TEL}`} className="btn btn-secondary">Call {SITE_PHONE_DISPLAY}</a>
           </div>
         </section>
       </main>
