@@ -29,20 +29,19 @@ export default function ScrollSpy({ items, label = 'On this page' }) {
   return (
     <nav className="scrollspy" aria-label={label}>
       <p className="scrollspy-label data">{label}</p>
-      <ol>
-        {items.map((item, index) => (
+      <ul>
+        {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
               className={activeId === item.id ? 'is-active' : undefined}
               aria-current={activeId === item.id ? 'true' : undefined}
             >
-              <span className="data">{String(index + 1).padStart(2, '0')}</span>
               <span>{item.label}</span>
             </a>
           </li>
         ))}
-      </ol>
+      </ul>
     </nav>
   )
 }

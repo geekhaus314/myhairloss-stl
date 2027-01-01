@@ -113,7 +113,7 @@ export default function Admin() {
       })
       const json = await res.json()
       if (res.ok) {
-        setSent('Reply sent!')
+        setSent('Reply sent')
         setReplyText('')
         window.setTimeout(() => { setReplying(null); setSent('') }, 1500)
       } else {
@@ -195,7 +195,7 @@ export default function Admin() {
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.5rem' }}>
             <div>
               <h1 style={{ marginBottom: '0.35rem' }}>Inbox</h1>
-              <p style={{ margin: 0, color: 'var(--color-muted)' }}>Messages from the website · You stay signed in automatically</p>
+              <p style={{ margin: 0, color: 'var(--color-muted)' }}>Messages from the website. You stay signed in automatically.</p>
             </div>
             <div style={{ display: 'flex', gap: '0.75rem' }}>
               <button type="button" className="btn btn-secondary" onClick={fetchData}>Refresh</button>
@@ -249,7 +249,7 @@ export default function Admin() {
                           <strong>{msg.name}</strong>
                           <p style={{ margin: '0.25rem 0 0', color: 'var(--color-muted)' }}>
                             {msg.email}
-                            {msg.phone && <span> · {msg.phone}</span>}
+                            {msg.phone && <span>, {msg.phone}</span>}
                           </p>
                         </div>
                         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
@@ -295,7 +295,7 @@ export default function Admin() {
                 />
               </div>
               {sent && (
-                <p className={sent === 'Reply sent!' ? 'alert alert-success' : 'alert alert-error'} role="status">{sent}</p>
+                <p className={sent === 'Reply sent' ? 'alert alert-success' : 'alert alert-error'} role="status">{sent}</p>
               )}
               <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end', marginTop: '1rem' }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setReplying(null)}>Cancel</button>

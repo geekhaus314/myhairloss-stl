@@ -8,7 +8,7 @@ import ScrollSpy from '../components/ScrollSpy'
 const protocol = [
   { id: 'consult', title: 'Consultation', desc: 'We assess your hair density and determine if you are a candidate for laser therapy.' },
   { id: 'plan', title: 'Session Plan', desc: 'A custom schedule is created, typically involving 20-30 minute sessions.' },
-  { id: 'monitor', title: 'Monitoring', desc: 'We track your progress over 3-6 months to ensure optimal results.' },
+  { id: 'monitor', title: 'Monitoring', desc: 'Progress is reviewed over 3 to 6 months.' },
 ]
 
 const science = [
@@ -25,7 +25,7 @@ const science = [
   {
     id: 'follicle',
     title: 'Follicle Revitalization',
-    desc: 'By stimulating the mitochondria within the hair cells, laser therapy can actually reverse the miniaturization process of the hair follicle.',
+    desc: 'Laser sessions are used to support follicle activity. Results vary, and Brian will not promise a cure or a guaranteed result.',
   },
 ]
 
@@ -56,7 +56,7 @@ export default function LaserTherapy() {
           <div className="wrap">
             <h1>Laser Hair Therapy</h1>
             <p>
-              The non-invasive gold standard for hair density and follicle revitalization.
+              Low-level laser sessions for thinning hair and post-transplant support, in a private suite at the Galleria.
             </p>
           </div>
         </section>

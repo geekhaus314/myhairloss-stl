@@ -1,4 +1,4 @@
-export default function BrianPortrait({ priority = false }) {
+export default function BrianPortrait({ priority = false, caption = 'Brian Ivie, Suite 39' }) {
   return (
     <figure className="portrait">
       <span
@@ -10,13 +10,13 @@ export default function BrianPortrait({ priority = false }) {
       />
       <img
         src="/images/about-brian.jpg"
-        alt="Brian Ivie, hair restoration specialist at Brian Ivie Hair & Extensions"
+        alt="Brian Ivie, hair restoration specialist at Brian Ivie Hair and Extensions"
         width={1254}
         height={1254}
         decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
       />
-      <figcaption className="portrait-caption data">Brian Ivie · Private studio, St. Louis Galleria</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   )
 }

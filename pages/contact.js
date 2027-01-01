@@ -194,22 +194,22 @@ export default function Contact() {
     <Layout>
       <Head>
         <title>Contact Brian Ivie Hair &amp; Extensions | St. Louis Hair Restoration</title>
-        <meta name="description" content="Schedule a free consultation with Brian Ivie in St. Louis. Hair loss assessment, treatment planning, and personalized solutions." />
+        <meta name="description" content="Contact Brian Ivie in St. Louis to book a private consultation for hair systems, extensions, or laser therapy." />
         <link rel="canonical" href={`${SITE_URL}/contact`} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Contact Brian Ivie Hair & Extensions" />
-        <meta property="og:description" content="Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis." />
+        <meta property="og:description" content="Contact Brian Ivie to book a private consultation in St. Louis." />
         <meta property="og:url" content={`${SITE_URL}/contact`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Brian Ivie Hair & Extensions" />
-        <meta name="twitter:description" content="Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis." />
+        <meta name="twitter:description" content="Contact Brian Ivie to book a private consultation in St. Louis." />
       </Head>
 
       <main>
         <section className="page-intro">
           <div className="wrap">
-            <h1>Let&apos;s Discuss Your Look.</h1>
-            <p>Schedule a free consultation. Hair loss assessment and personalized solutions in St. Louis.</p>
+            <h1>Call, write, or book a visit.</h1>
+            <p>Reach Brian at the private suite, or send a note and he will follow up.</p>
           </div>
         </section>
 
@@ -236,7 +236,7 @@ export default function Contact() {
             <div>
               <section id="consult">
                 <h2>Consultation Inquiry</h2>
-                <p>Free Consultation</p>
+                <p>Consultation inquiry</p>
                 {consultStatus === 'success' ? (
                   <div className="alert alert-success" role="status">
                     <h3 style={{ marginTop: 0 }}>Consultation Request Received</h3>
@@ -436,7 +436,7 @@ export default function Contact() {
                       {contactFields.message && <p className="field-error">{contactFields.message}</p>}
                     </div>
                     <button type="submit" disabled={loading} className="btn btn-primary">
-                      {loading ? 'Processing...' : 'Send Executive Inquiry'}
+                      {loading ? 'Sending' : 'Send message'}
                     </button>
                     <div aria-live="polite">
                       {status === 'error' && (

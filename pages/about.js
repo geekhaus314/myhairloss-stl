@@ -1,142 +1,70 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { SITE_URL } from '../lib/seo'
 import Layout from '../components/Layout'
-import Accordion from '../components/Accordion'
 import BrianPortrait from '../components/BrianPortrait'
-import ScrollSpy from '../components/ScrollSpy'
+import AnswerList from '../components/AnswerList'
+import { SITE_URL } from '../lib/seo'
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../lib/site'
 
-const approach = [
+const NOTES = [
   {
-    title: 'Case-by-Case Assessment',
-    desc: "Every client's hair loss is unique. We assess your specific situation, discuss all available options, and create a personalized plan.",
+    id: 'doctor',
+    question: 'Are you a doctor?',
+    answer: 'No. I am a hair restoration specialist. I do not prescribe medication or perform surgery. I fit hair systems, cut and style hair, offer laser sessions, and can help you find a physician.',
   },
   {
-    title: 'Medical Partnerships',
-    desc: "We work directly with St. Louis medical professionals to connect you with treatments that are right for you — whether that's medication, transplant surgery, or non-surgical solutions.",
+    id: 'visit',
+    question: 'Who will I meet?',
+    answer: 'You meet with me in the private suite. The first in-person visit is 30 to 45 minutes.',
   },
-  {
-    title: 'Not a Medical Professional',
-    desc: 'Brian Ivie is a hair restoration specialist, not a medical doctor. He does not prescribe medication or perform medical procedures. His expertise lies in hair systems, styling, laser therapy, and coordinating your care with qualified physicians.',
-  },
-]
-
-const expertise = [
-  {
-    title: 'Custom Molding & Fitting',
-    desc: 'Each unit is individually molded to your exact head shape and specifications for perfect comfort and natural appearance.',
-  },
-  {
-    title: 'Color Matching',
-    desc: 'Expert color formulation ensures your hair system matches your natural hair perfectly, regardless of shade or tone.',
-  },
-  {
-    title: 'Hairline Design',
-    desc: 'Undetectable hairlines are our specialty. We create natural-looking fronts that blend seamlessly with your skin.',
-  },
-  {
-    title: 'Medical-Grade Solutions',
-    desc: 'Experience with alopecia, post-surgery, and chemotherapy patients. We understand medical and emotional needs.',
-  },
-  {
-    title: 'Ongoing Maintenance',
-    desc: 'Lifetime support includes adjustments, replacements, and care guidance to keep your hair looking perfect.',
-  },
-  {
-    title: 'Physician Partnerships',
-    desc: 'Coordinated care with St. Louis medical professionals for comprehensive hair loss treatment.',
-  },
-]
-
-const values = [
-  { title: 'Excellence', desc: 'We never compromise on quality. Every detail matters, from material selection to final fitting.' },
-  { title: 'Personalization', desc: 'Your needs are unique. We customize every solution to match your specific requirements and preferences.' },
-  { title: 'Confidentiality', desc: 'Your privacy is paramount. All consultations and patient information are handled with complete discretion.' },
-  { title: 'Compassion', desc: 'We understand the emotional impact of hair loss. Our approach is always caring and supportive.' },
-  { title: 'Innovation', desc: 'We stay current with the latest techniques and materials to deliver cutting-edge solutions.' },
-  { title: 'Integrity', desc: 'Transparent communication, honest pricing, and genuine care for your satisfaction.' },
-]
-
-const ABOUT_SECTIONS = [
-  { id: 'story', label: 'Story' },
-  { id: 'approach', label: 'Approach' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'values', label: 'Values' },
 ]
 
 export default function About() {
   return (
     <Layout>
       <Head>
-        <title>About Brian Ivie | St. Louis Hair Restoration Specialist</title>
-        <meta name="description" content="Meet Brian Ivie — a lifetime of hair restoration expertise spanning three generations in St. Louis. Custom hair systems, laser therapy, extensions, and physician partnerships." />
+        <title>About Brian Ivie | Hair restoration in St. Louis</title>
+        <meta name="description" content="Brian Ivie fits hair systems and extensions in a private suite at the Saint Louis Galleria. He learned the trade in his parents shop in Hazelwood." />
         <link rel="canonical" href={`${SITE_URL}/about`} />
-        <meta property="og:type" content="profile" />
-        <meta property="og:title" content="About Brian Ivie | Hair Restoration Specialist" />
-        <meta property="og:description" content="A lifetime of hair restoration expertise spanning three generations in St. Louis. Custom hair systems, laser therapy, and compassionate care." />
-        <meta property="og:url" content={`${SITE_URL}/about`} />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="About Brian Ivie | Hair Restoration Specialist" />
-        <meta name="twitter:description" content="A lifetime of hair restoration expertise spanning three generations in St. Louis." />
       </Head>
-
       <main>
-        <section className="wrap split-hero">
-          <div>
-            <p className="inspector-kicker">
-              Three Generations of St. Louis Hair Care
-            </p>
-            <h1>A Lifetime of Hair Restoration Expertise</h1>
-            <p className="lede">
-              From House of Ivie in 1967 to today — a lifetime of family tradition.
+        <section className="page-intro">
+          <div className="wrap">
+            <h1>I learned this work in my parents shop.</h1>
+            <p>
+              I am Brian Ivie. I fit hair in a private suite at the Saint Louis Galleria, and I still work the way I was taught: one person, one fitting, in the chair.
             </p>
           </div>
-          <BrianPortrait priority />
         </section>
 
-        <div className="wrap page-shell">
-          <ScrollSpy items={ABOUT_SECTIONS} />
-          <div>
-            <section id="story" className="section" style={{ borderTop: '1px solid var(--color-line)' }}>
-              <h2>Our Story</h2>
-              <div className="lede">
-                <p>
-                  Hair restoration runs in the Ivie family. In 1967, Brian&apos;s parents Billie J. and Brenda Ivie opened <strong>House of Ivie</strong> in Hazelwood, MO — a family-owned business with a barber shop on one side and a hair replacement studio on the other. Brian grew up in that shop alongside his older brothers <strong>BJ</strong> (Billie J. Jr.) and <strong>Barry</strong>, learning the craft from the ground up.
-                </p>
-                <p>
-                  After Ivie&apos;s Hair Replacement, Brian opened his own shop carrying on the same dual-service tradition — barbering and hair replacement under one roof. He later moved the business to its current studio location, where he continues to build on the family legacy.
-                </p>
-                <p>
-                  Now operating as Brian Ivie Hair &amp; Extensions, every client receives individualized attention, custom solutions, and ongoing support. The philosophy is simple: hair restoration should be seamless, natural, and confidence-restoring — whether you&apos;re seeking custom hair systems, professional styling, or medical-grade wig fitting.
-                </p>
-              </div>
-            </section>
-
-            <section id="approach" className="section band-paper">
-              <h2 id="about-approach-heading">Our Approach</h2>
-              <Accordion items={approach} labelledBy="about-approach-heading" />
-            </section>
-
-            <section id="expertise" className="section">
-              <h2 id="about-expertise-heading">Our Expertise</h2>
-              <Accordion items={expertise} labelledBy="about-expertise-heading" />
-            </section>
-
-            <section id="values" className="section band-stone">
-              <h2 id="about-values-heading">Our Values</h2>
-              <Accordion items={values} labelledBy="about-values-heading" />
-            </section>
-
-            <section className="section">
-              <p>
-                <Link href="/blog" className="btn btn-ghost">Read Our Hair Loss Research</Link>
-              </p>
-              <h2>Experience the Difference</h2>
-              <p className="lede">Schedule your consultation with Brian Ivie Hair &amp; Extensions today.</p>
-              <Link href="/contact" className="btn btn-primary">Book Consultation</Link>
-            </section>
+        <section className="band">
+          <div className="wrap">
+            <BrianPortrait caption="Brian Ivie" />
           </div>
-        </div>
+        </section>
+
+        <section className="band band-panel">
+          <div className="wrap">
+            <h2>House of Ivie was a family shop.</h2>
+            <p className="lede">
+              My father Billie Ivie opened House of Ivie in his own home in Hazelwood. He taught me the trade when I was a young teen. My mother Brenda was a big part of the shop, with the kind of tough love that kept the work honest. My brothers Barry and BJ worked there with our parents for years. Both of my parents were humble, hardworking people.
+            </p>
+            <p className="lede">
+              I took the shop over and the name became Ivie&apos;s Hair Replacement. Today the business is myhairloss.com. I still fit hair systems, extensions, and laser sessions myself.
+            </p>
+          </div>
+        </section>
+
+        <section className="band">
+          <div className="wrap">
+            <h2>What I will and will not do.</h2>
+            <AnswerList items={NOTES} />
+            <div className="hero-actions">
+              <Link href="/book" className="btn btn-primary">Book a private consultation</Link>
+              <a href={`tel:${SITE_PHONE_TEL}`} className="btn btn-secondary">Call {SITE_PHONE_DISPLAY}</a>
+            </div>
+          </div>
+        </section>
       </main>
     </Layout>
   )
